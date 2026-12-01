@@ -1,9 +1,7 @@
-// src/layouts/AdminLayout.tsx
 import { useState } from 'react'
 import Sidebar from '@/components/shared/Sidebar'
 import Header from '@/components/shared/Header'
 import { Outlet } from 'react-router'
-
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -11,12 +9,7 @@ export default function AdminLayout() {
   return (
     <div className="flex min-h-screen bg-gray-50 dark:bg-gray-950">
       {/* 모바일 사이드바 오버레이 */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
+      {sidebarOpen && <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />}
 
       {/* 사이드바 */}
       <div

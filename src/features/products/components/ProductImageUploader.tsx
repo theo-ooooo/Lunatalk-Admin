@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { Input } from '@/components/ui/input'
-import { getPresignedUrl, uploadCompleteImage, uploadToPresignedUrl, deleteImage } from '../api/productApi'
-import type { ProductImage } from '../interface'
+import { getPresignedUrl, uploadCompleteImage, uploadToPresignedUrl, deleteImage } from '../api'
+import type { ProductImage } from '../types'
 import ProductImageDeleteButton from './ProductImageDeleteButton'
 
 interface Props {

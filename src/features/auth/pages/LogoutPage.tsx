@@ -10,7 +10,7 @@ export default function LogoutPage() {
     localStorage.removeItem('refreshToken')
 
     navigate('/login', { replace: true })
-  }, [])
+  }, [navigate])
 
   return <FullPageLoader />
 }

@@ -22,4 +22,3 @@ export default function StatCard({ title, value, description, icon: Icon }: Stat
     </Card>
   )
 }
-

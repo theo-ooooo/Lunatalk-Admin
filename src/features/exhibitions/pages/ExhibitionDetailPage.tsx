@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router'
-import { useExhibitionDetail } from '../hooks/useExhibitionDetail'
+import { useQuery } from '@tanstack/react-query'
+import { exhibitionQueries } from '../queries'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -7,14 +8,14 @@ import { Calendar, Clock, Eye, EyeOff, Edit } from 'lucide-react'
 import dayjs from 'dayjs'
 import { Link } from 'react-router'
 import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
-import { exhibitionMutation } from '../hooks/mutation/exhibition'
+import { useDeleteExhibition } from '../mutations'
 import LoadingState from '@/components/feedback/LoadingState'
 export default function ExhibitionDetailPage() {
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
   const navigate = useNavigate()
 
-  const { data: exhibition, isLoading, error } = useExhibitionDetail(Number(exhibitionId))
-  const { deleteMutate } = exhibitionMutation()
+  const { data: exhibition, isLoading, error } = useQuery(exhibitionQueries.detail(Number(exhibitionId)))
+  const { mutate: deleteMutate } = useDeleteExhibition()
 
   const handleDelete = (exhibitionId: number) => {
     deleteMutate(exhibitionId)
@@ -95,7 +96,7 @@ export default function ExhibitionDetailPage() {
                     <div className="aspect-square bg-muted">
                       {exhibitionProduct.product.images && exhibitionProduct.product.images.length > 0 ? (
                         <img
-                          src={`https://lunatalk-images.s3.ap-northeast-2.amazonaws.com/${(exhibitionProduct.product.images[0] as any).imagePath}`}
+                          src={`https://lunatalk-images.s3.ap-northeast-2.amazonaws.com/${exhibitionProduct.product.images[0].imagePath}`}
                           alt={exhibitionProduct.product.name}
                           className="w-full h-full object-cover"
                         />

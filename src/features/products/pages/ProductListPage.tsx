@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useProductsQuery } from '../hooks/query/useProductsQuery'
+import { useQuery } from '@tanstack/react-query'
+import { productQueries } from '../queries'
 import ProductListTable from '../components/ProductListTable'
 import Pagination from '@/components/shared/Pagination'
 import { Button } from '@/components/ui/button'
@@ -10,7 +11,7 @@ export default function ProductListPage() {
   const navigate = useNavigate()
   const [page, setPage] = useState(0)
 
-  const { data, isPending } = useProductsQuery(page)
+  const { data, isPending } = useQuery(productQueries.list({ page, size: 10 }))
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -23,11 +24,7 @@ export default function ProductListPage() {
           + 상품 등록
         </Button>
       </div>
-      {isPending ? (
-        <LoadingState message="상품 목록을 불러오는 중입니다..." />
-      ) : (
-        <ProductListTable products={data?.content ?? []} />
-      )}
+      {isPending ? <LoadingState message="상품 목록을 불러오는 중입니다..." /> : <ProductListTable products={data?.content ?? []} />}
       <Pagination currentPage={page} totalPages={data?.totalPages ?? 1} onPageChange={setPage} />
     </div>
   )

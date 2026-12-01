@@ -26,12 +26,7 @@ export default function QuickActions() {
           {actions.map((action) => {
             const Icon = action.icon
             return (
-              <Button
-                key={action.path}
-                variant="outline"
-                className="h-auto p-4 flex flex-col items-center space-y-2"
-                onClick={() => navigate(action.path)}
-              >
+              <Button key={action.path} variant="outline" className="h-auto p-4 flex flex-col items-center space-y-2" onClick={() => navigate(action.path)}>
                 <Icon className="w-6 h-6" />
                 <span className="text-sm">{action.label}</span>
               </Button>
@@ -42,4 +37,3 @@ export default function QuickActions() {
     </Card>
   )
 }
-

@@ -5,17 +5,15 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Plus } from 'lucide-react'
-import { useCategoryMutations } from '../hooks/useCategoryMutations'
-import { VISIBILITY } from '@/interface/common'
+import { useCreateCategory } from '../mutations'
+import { VISIBILITY } from '@/types/common'
 
 export default function CategoryAddButton() {
   const [open, setOpen] = useState(false)
   const [categoryName, setCategoryName] = useState('')
   const [visibility, setVisibility] = useState<VISIBILITY>(VISIBILITY.HIDDEN)
 
-  const {
-    createMutation: { mutate, isPending },
-  } = useCategoryMutations()
+  const { mutate, isPending } = useCreateCategory()
 
   const handleOnClick = () => {
     mutate({ categoryName, visibility })

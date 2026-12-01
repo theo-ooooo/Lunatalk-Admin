@@ -1,4 +1,5 @@
-import { useDashboardQuery } from '../hooks/query/useDashboardQuery'
+import { useQuery } from '@tanstack/react-query'
+import { dashboardQueries } from '../queries'
 import DashboardHeader from '../components/DashboardHeader'
 import DashboardStatsGrid from '../components/DashboardStatsGrid'
 import OrderTrendChart from '../components/OrderTrendChart'
@@ -6,7 +7,7 @@ import QuickActions from '../components/QuickActions'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function DashboardPage() {
-  const { data: dashboard, isLoading } = useDashboardQuery()
+  const { data: dashboard, isLoading } = useQuery(dashboardQueries.summary())
 
   if (isLoading) {
     return <LoadingState message="대시보드를 불러오는 중입니다..." />

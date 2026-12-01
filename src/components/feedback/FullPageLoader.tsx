@@ -1,4 +1,3 @@
-// src/components/ui/full-page-loader.tsx
 import { Spinner } from '@/components/ui/spinner'
 
 export default function FullPageLoader() {

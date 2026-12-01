@@ -3,9 +3,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select'
-import productMutation from '../hooks/mutation/product'
-import type { FormValues } from '../interface'
-import { CategorySelect } from './CategorySelect'
+import { useCreateProduct } from '../mutations'
+import type { ProductFormValues } from '../types'
+import CategorySelect from './CategorySelect'
 
 const visibilityOptions = [
   { value: 'VISIBLE', label: '노출' },
@@ -13,7 +13,7 @@ const visibilityOptions = [
 ]
 
 export default function ProductCreateForm() {
-  const methods = useForm<FormValues>({
+  const methods = useForm<ProductFormValues>({
     defaultValues: {
       name: '',
       price: 0,
@@ -31,14 +31,14 @@ export default function ProductCreateForm() {
     formState: { errors },
   } = methods
 
-  const { createMutate } = productMutation()
+  const { mutate: createMutate } = useCreateProduct()
 
   const { fields, append, remove } = useFieldArray({
     control,
     name: 'colors',
   })
 
-  const onSubmit = (data: FormValues) => {
+  const onSubmit = (data: ProductFormValues) => {
     const payload = {
       ...data,
       colors: data.colors.map((c) => c.value),

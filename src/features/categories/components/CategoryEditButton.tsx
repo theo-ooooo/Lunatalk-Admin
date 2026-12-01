@@ -5,22 +5,21 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Pencil } from 'lucide-react'
-import { useCategoryMutations } from '../hooks/useCategoryMutations'
-import { useCategory } from '../hooks/useCategory'
-import { VISIBILITY } from '@/interface/common'
+import { useQuery } from '@tanstack/react-query'
+import { useUpdateCategory } from '../mutations'
+import { categoryQueries } from '../queries'
+import { VISIBILITY } from '@/types/common'
 
 interface Props {
   categoryId: number
 }
 
-export default function CategoryEditDialog({ categoryId }: Props) {
+export default function CategoryEditButton({ categoryId }: Props) {
   const [open, setOpen] = useState(false)
   const [categoryName, setCategoryName] = useState('')
   const [visibility, setVisibility] = useState<VISIBILITY>(VISIBILITY.HIDDEN)
-  const { data: category } = useCategory({ categoryId })
-  const {
-    updateMutation: { mutate, isPending },
-  } = useCategoryMutations()
+  const { data: category } = useQuery(categoryQueries.detail(categoryId))
+  const { mutate, isPending } = useUpdateCategory()
 
   useEffect(() => {
     if (category) {
