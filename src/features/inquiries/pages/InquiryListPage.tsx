@@ -1,3 +1,4 @@
+import LoadingState from '@/components/feedback/LoadingState'
 import { useState, Suspense } from 'react'
 import type { InquiryListParams } from '../interface'
 import InquiryFilterForm from '../components/InquiryFilterForm'
@@ -24,7 +25,7 @@ export default function InquiryListPage() {
 
       <InquiryFilterForm onSearch={handleSearch} />
 
-      <Suspense fallback={<div className="text-center text-muted-foreground py-20">로딩 중...</div>}>
+      <Suspense fallback={<LoadingState />}>
         <InquiryListContent page={page} filters={filters} setPage={setPage} />
       </Suspense>
     </div>

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { useInquiryDetail } from '../hooks/query/useInquiryDetail'
 import InquiryDetailSection from '../components/InquiryDetailSection'
 import { ArrowLeft } from 'lucide-react'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function InquiryDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -11,11 +12,7 @@ export default function InquiryDetailPage() {
   const { data: inquiry, isLoading } = useInquiryDetail(inquiryId)
 
   if (isLoading) {
-    return (
-      <div className="space-y-6">
-        <div className="text-center text-muted-foreground py-20">로딩 중...</div>
-      </div>
-    )
+    return <LoadingState message="문의를 불러오는 중입니다..." />
   }
 
   if (!inquiry) {

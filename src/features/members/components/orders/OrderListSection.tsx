@@ -3,6 +3,7 @@ import { useParams } from 'react-router'
 import MemberOrderTable from './MemberOrderTable'
 import OrderPagination from './OrderPagination'
 import { useMemberOrders } from '../../hooks/useMemberOrders'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function OrderListSection() {
   const { id } = useParams()
@@ -10,7 +11,7 @@ export default function OrderListSection() {
 
   const { data, isLoading, error } = useMemberOrders(Number(id), page)
 
-  if (isLoading) return <p className="text-center text-sm py-12">주문 불러오는 중...</p>
+  if (isLoading) return <LoadingState message="주문 내역을 불러오는 중입니다..." className="py-12" />
   if (error || !data) return <p className="text-destructive py-12 text-center">불러오기 실패</p>
 
   return (
