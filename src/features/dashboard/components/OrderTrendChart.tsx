@@ -69,7 +69,7 @@ export default function OrderTrendChart({ dailyOrderCounts }: OrderTrendChartPro
                 width={40}
               />
               <Tooltip
-                formatter={(value: number | undefined) => [`${value ?? 0}건`, '주문수']}
+                formatter={(value) => [`${value ?? 0}건`, '주문수']}
                 labelFormatter={(label) => `날짜: ${label}`}
                 contentStyle={{ fontSize: '12px' }}
               />

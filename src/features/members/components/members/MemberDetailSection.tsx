@@ -1,8 +1,6 @@
-import { Suspense } from 'react'
 import { useParams } from 'react-router'
 
 import { useMemberDetail } from '../../hooks/useMemberDetail'
-import FullPageLoader from '@/components/feedback/FullPageLoader'
 import MemberProfileCard from './MemberProfileCard'
 import LoadingState from '@/components/feedback/LoadingState'
 
@@ -19,9 +17,7 @@ export default function MemberDetailSection() {
   return (
     <>
       <h1 className="text-3xl font-bold mb-6">회원 상세</h1>
-      <Suspense fallback={<FullPageLoader />}>
         <MemberProfileCard member={member} />
-      </Suspense>
     </>
   )
 }
