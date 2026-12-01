@@ -11,14 +11,14 @@ const columns: DataTableColumn<Product>[] = [
   {
     key: 'thumbnail',
     header: <span className="sr-only">썸네일</span>,
-    headerClassName: 'w-[72px]',
-    className: 'py-2',
+    headerClassName: 'w-[72px] min-w-[72px]',
+    className: 'py-2 min-w-[72px]',
     cell: (product) => {
       const thumbnail = product.images.find((img) => img.imageType === 'PRODUCT_THUMBNAIL')?.imageUrl
       return thumbnail ? (
-        <img src={toImageUrl(thumbnail)} alt="" loading="lazy" className="size-10 rounded-md border object-cover" />
+        <img src={toImageUrl(thumbnail)} alt="" loading="lazy" className="size-10 shrink-0 rounded-md border object-cover" />
       ) : (
-        <div className="flex size-10 items-center justify-center rounded-md border bg-muted text-muted-foreground" aria-label="썸네일 없음">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground" aria-label="썸네일 없음">
           <ImageOff className="size-4" aria-hidden />
         </div>
       )
