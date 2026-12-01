@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -7,38 +7,19 @@ import type { OrderDetail, Delivery } from '../../interface'
 import { Link } from 'react-router'
 import { useOrderMutations } from '../../hooks/useOrderMutations'
 import dayjs from 'dayjs'
+import { ORDER_STATUSES, toOrderStatusValue } from '../../constants'
 
 interface Props {
   orderDetail: OrderDetail
 }
 
-// 한글 status를 영어로 변환하는 함수
-const convertStatusToEnglish = (status: string): string => {
-  const statusMap: Record<string, string> = {
-    '주문완료': 'ORDERED',
-    '결제 완료': 'ORDERED',
-    '결제완료': 'ORDERED',
-    '결제 실패': 'PAYMENT_FAILED',
-    '결제실패': 'PAYMENT_FAILED',
-    '결제 취소': 'CANCELLED',
-    '결제취소': 'CANCELLED',
-    '배송중': 'SHIPPED',
-    '배송 완료': 'DELIVERED',
-    '배송완료': 'DELIVERED',
-  }
-  return statusMap[status] || status
-}
-
 export default function OrderDetailSection({ orderDetail }: Props) {
-  // 한글 status를 영어로 변환하여 state에 저장
-  const initialEnglishStatus = useMemo(() => convertStatusToEnglish(orderDetail.status), [orderDetail.status])
-  const [orderStatus, setOrderStatus] = useState(initialEnglishStatus)
+  // 응답은 한글 상태라 Select 값(enum 이름)으로 바꿔서 들고 있는다
+  const [orderStatus, setOrderStatus] = useState(() => toOrderStatusValue(orderDetail.status))
   const [deliveries, setDeliveries] = useState(orderDetail.deliveries)
 
-  // orderDetail이 업데이트될 때 orderStatus도 업데이트
   useEffect(() => {
-    const englishStatus = convertStatusToEnglish(orderDetail.status)
-    setOrderStatus(englishStatus)
+    setOrderStatus(toOrderStatusValue(orderDetail.status))
   }, [orderDetail.status])
 
   const {
@@ -83,11 +64,11 @@ export default function OrderDetailSection({ orderDetail }: Props) {
                   <SelectValue placeholder="주문 상태 선택" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ORDERED">주문완료</SelectItem>
-                  <SelectItem value="PAYMENT_FAILED">결제 실패</SelectItem>
-                  <SelectItem value="CANCELLED">결제 취소</SelectItem>
-                  <SelectItem value="SHIPPED">배송중</SelectItem>
-                  <SelectItem value="DELIVERED">배송완료</SelectItem>
+                  {ORDER_STATUSES.map((s) => (
+                    <SelectItem key={s.value} value={s.value}>
+                      {s.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
