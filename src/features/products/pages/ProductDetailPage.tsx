@@ -1,6 +1,6 @@
 import { useParams } from 'react-router'
 import { usePrefetchQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
-import { Card } from '@/components/ui/card'
+import SectionCard from '@/components/shared/SectionCard'
 import PageHeader from '@/components/shared/PageHeader'
 import { categoryQueries } from '@/features/categories/queries'
 import ProductDetailForm from '../components/ProductDetailForm'
@@ -23,27 +23,30 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <PageHeader title="상품 정보 수정" description={product.name} backTo="/products" />
-      <Card className="px-6">
-        <ProductDetailForm product={product} />
-        <ProductImageUploader
-          productId={product.productId}
-          imageType="PRODUCT_THUMBNAIL"
-          label="썸네일 이미지 업로드"
-          initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_THUMBNAIL')}
-          multiple
-          onSuccess={refetchProduct}
-        />
-        <ProductImageUploader
-          productId={product.productId}
-          imageType="PRODUCT_CONTENT"
-          label="상세 이미지 업로드"
-          initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_CONTENT')}
-          multiple
-          onSuccess={refetchProduct}
-        />
-      </Card>
+    <div className="space-y-5">
+      <PageHeader title={product.name} description="상품 정보와 이미지를 수정합니다." backTo="/products" backLabel="상품 목록" />
+      <ProductDetailForm product={product}>
+        <SectionCard title="썸네일 이미지" description="목록과 상품 카드에 쓰이는 대표 이미지입니다.">
+          <ProductImageUploader
+            productId={product.productId}
+            imageType="PRODUCT_THUMBNAIL"
+            label="썸네일 이미지 업로드"
+            initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_THUMBNAIL')}
+            multiple
+            onSuccess={refetchProduct}
+          />
+        </SectionCard>
+        <SectionCard title="상세 이미지" description="상품 상세 페이지 본문에 보이는 이미지입니다.">
+          <ProductImageUploader
+            productId={product.productId}
+            imageType="PRODUCT_CONTENT"
+            label="상세 이미지 업로드"
+            initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_CONTENT')}
+            multiple
+            onSuccess={refetchProduct}
+          />
+        </SectionCard>
+      </ProductDetailForm>
     </div>
   )
 }

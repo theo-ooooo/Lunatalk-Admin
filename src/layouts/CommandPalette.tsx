@@ -4,7 +4,7 @@ import { ArrowRight, LogOut, Plus, Receipt } from 'lucide-react'
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command'
 import { useTheme } from '@/lib/theme/context'
 import { NAV_GROUPS } from './navigation'
-import { THEME_OPTIONS } from './ThemeToggle'
+import { THEME_OPTIONS } from '@/lib/theme/options'
 
 interface CommandPaletteProps {
   open: boolean

@@ -3,6 +3,7 @@ import { LogOut, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import BrandMark from '@/components/shared/BrandMark'
 import { NAV_GROUPS, isNavItemActive, type NavItem } from './navigation'
 
 interface SidebarProps {
@@ -12,14 +13,6 @@ interface SidebarProps {
   // 모바일 시트 닫기
   onClose: () => void
   mobile?: boolean
-}
-
-export function BrandMark({ className }: { className?: string }) {
-  return (
-    <div className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-sm', className)} aria-hidden>
-      <span className="text-sm font-bold">L</span>
-    </div>
-  )
 }
 
 export default function Sidebar({ collapsed, onToggleCollapsed, onClose, mobile = false }: SidebarProps) {

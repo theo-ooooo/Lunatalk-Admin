@@ -1,18 +1,35 @@
+import dayjs from 'dayjs'
+import DescriptionList from '@/components/shared/DescriptionList'
 import type { Member } from '../../types'
 
 export default function MemberProfileCard({ member }: { member: Member }) {
-  const fallbackImage = 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
+  const displayName = member.nickname || member.username
 
   return (
-    <div className="flex gap-6 p-6 border rounded-2xl shadow-sm bg-white items-center">
-      <img src={member.profileImgUrl || fallbackImage} alt="프로필 이미지" className="w-24 h-24 rounded-full object-cover border" />
-      <div className="flex-1">
-        <h2 className="text-xl font-semibold">{member.nickname}</h2>
-        <p className="text-sm text-muted-foreground">{member.username}</p>
-        <p className="text-sm mt-1">전화번호: {member.phone}</p>
-        <p className="text-sm">이메일: {member.email}</p>
-        <p className="text-sm text-muted-foreground mt-1">가입일: {new Date(member.createdAt).toLocaleString()}</p>
+    <section className="rounded-xl border bg-card shadow-xs">
+      <div className="flex items-center gap-4 border-b p-4 sm:p-5">
+        {member.profileImgUrl ? (
+          <img src={member.profileImgUrl} alt="" className="size-14 shrink-0 rounded-full border object-cover" />
+        ) : (
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-soft text-lg font-semibold text-brand-soft-foreground" aria-hidden>
+            {displayName.slice(0, 1)}
+          </div>
+        )}
+        <div className="min-w-0">
+          <h2 className="truncate text-base font-semibold">{displayName}</h2>
+          <p className="truncate text-sm text-muted-foreground">{member.username}</p>
+        </div>
       </div>
-    </div>
+      <div className="p-4 sm:p-5">
+        <DescriptionList
+          items={[
+            { label: '회원 ID', value: `#${member.memberId}`, className: 'font-mono text-[13px] font-normal' },
+            { label: '전화번호', value: member.phone || '-', className: 'tabular-nums font-normal' },
+            { label: '이메일', value: member.email || '-', className: 'font-normal' },
+            { label: '가입일', value: dayjs(member.createdAt).format('YYYY-MM-DD HH:mm'), className: 'tabular-nums font-normal' },
+          ]}
+        />
+      </div>
+    </section>
   )
 }

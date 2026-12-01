@@ -1,14 +1,9 @@
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useTheme } from '@/lib/theme/context'
 import type { Theme } from '@/lib/theme/storage'
-
-export const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
-  { value: 'light', label: '라이트', icon: Sun },
-  { value: 'dark', label: '다크', icon: Moon },
-  { value: 'system', label: '시스템 설정', icon: Monitor },
-]
+import { THEME_OPTIONS } from '@/lib/theme/options'
 
 export default function ThemeToggle() {
   const { theme, resolvedTheme, setTheme } = useTheme()

@@ -14,9 +14,9 @@ interface Props {
 export default function ExhibitionDateTimeInput({ label, date, time, setDate, setTime, error }: Props) {
   return (
     <FormField label={label} error={error}>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-md border w-full" />
-        <Input type="time" aria-label={`${label} 시각`} value={time} onChange={(e) => setTime(e.target.value)} className="w-full" />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        <Calendar mode="single" selected={date} onSelect={setDate} className="w-fit rounded-md border" />
+        <Input type="time" aria-label={`${label} 시각`} value={time} onChange={(e) => setTime(e.target.value)} className="tabular-nums sm:w-36" />
       </div>
     </FormField>
   )

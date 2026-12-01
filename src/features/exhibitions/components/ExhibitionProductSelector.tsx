@@ -15,8 +15,8 @@ interface Props {
 
 export default function ExhibitionProductSelector({ error, ...props }: Props) {
   return (
-    <div className="space-y-2">
-      <Label>상품 선택</Label>
+    <div className="space-y-3">
+      <Label className="sr-only">상품 선택</Label>
       {/* 상품 목록을 불러오는 동안에도 폼의 나머지는 바로 보이도록 이 영역만 따로 기다린다 */}
       <AsyncBoundary loadingMessage="상품 목록을 불러오는 중입니다..." errorMessage="상품 목록을 불러오지 못했습니다." className="py-6">
         <ExhibitionProductOptions {...props} />
@@ -33,9 +33,9 @@ function ExhibitionProductOptions({ selected, onSelect, onRemove, onClear }: Omi
 
   return (
     <>
-      <div className="flex gap-4 items-center">
+      <div className="flex flex-wrap items-center gap-2">
         <Select onValueChange={(val) => onSelect(Number(val))}>
-          <SelectTrigger className="w-60">
+          <SelectTrigger aria-label="추가할 상품" className="w-full sm:w-72">
             <SelectValue placeholder="상품 선택" />
           </SelectTrigger>
           <SelectContent>
@@ -46,23 +46,28 @@ function ExhibitionProductOptions({ selected, onSelect, onRemove, onClear }: Omi
             ))}
           </SelectContent>
         </Select>
-        <Button type="button" variant="outline" onClick={onClear}>
+        <Button type="button" variant="ghost" onClick={onClear} className="text-muted-foreground">
           전체 초기화
         </Button>
       </div>
-      <div className="space-y-1">
-        {selected.map((id) => {
-          const product = products.find((p) => p.productId === id)
-          return (
-            <div key={id} className="flex items-center justify-between border p-2 rounded-md">
-              <span>{product?.name ?? `상품 ID: ${id}`}</span>
-              <Button variant="ghost" type="button" onClick={() => onRemove(id)}>
-                삭제
-              </Button>
-            </div>
-          )
-        })}
-      </div>
+      {selected.length > 0 ? (
+        <ol className="divide-y rounded-lg border">
+          {selected.map((id, index) => {
+            const product = products.find((p) => p.productId === id)
+            return (
+              <li key={id} className="flex items-center gap-3 px-3 py-2 text-sm">
+                <span className="w-5 shrink-0 text-xs text-muted-foreground tabular-nums">{index + 1}</span>
+                <span className="min-w-0 flex-1 truncate">{product?.name ?? `상품 ID: ${id}`}</span>
+                <Button variant="ghost" size="sm" type="button" onClick={() => onRemove(id)} className="text-muted-foreground hover:text-destructive">
+                  삭제
+                </Button>
+              </li>
+            )
+          })}
+        </ol>
+      ) : (
+        <p className="rounded-lg border border-dashed px-3 py-4 text-center text-sm text-muted-foreground">선택한 상품이 없습니다.</p>
+      )}
     </>
   )
 }
