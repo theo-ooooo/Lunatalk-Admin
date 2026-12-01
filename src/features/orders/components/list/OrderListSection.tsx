@@ -4,7 +4,11 @@ import type { OrderFilterParams } from '../../interface'
 import OrderTable from './OrderTable'
 
 export default function OrderListContent({ page, filters, setPage }: { page: number; filters: OrderFilterParams; setPage: (p: number) => void }) {
-  const { data } = useOrderList({ page, ...filters })
+  const { data, isPending } = useOrderList({ page, ...filters })
+
+  if (isPending) {
+    return <p className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm p-16 text-center text-sm text-muted-foreground">주문 목록을 불러오는 중입니다...</p>
+  }
 
   if (!data || data.content.length === 0) {
     return (

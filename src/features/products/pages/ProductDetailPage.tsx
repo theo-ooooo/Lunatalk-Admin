@@ -1,6 +1,6 @@
 import { useParams } from 'react-router'
 import { useProductQuery } from '../hooks/query/useProductQuery'
-import { Suspense } from 'react'
+import { isAxiosError } from 'axios'
 import ProductDetailForm from '../components/ProductDetailForm'
 import ProductImageUploader from '../components/ProductImageUploader'
 import { useQueryClient } from '@tanstack/react-query'
@@ -11,18 +11,32 @@ export default function ProductDetailPage() {
 
   const productId = Number(id)
 
-  const { product } = useProductQuery(productId)
+  const { product, isPending, isError, error, refetch } = useProductQuery(productId)
   const queryClient = useQueryClient()
 
   const productInvalidateQueries = () => {
     queryClient.invalidateQueries({ queryKey: productsKey.detail(productId) })
   }
 
+  if (isPending) {
+    return <p className="p-6 text-sm text-muted-foreground">상품 정보를 불러오는 중입니다...</p>
+  }
+
+  if (isError || !product) {
+    const notFound = isAxiosError(error) && error.response?.status === 404
+    return (
+      <div className="p-6 space-y-3 text-sm">
+        <p>{notFound ? '존재하지 않는 상품입니다.' : '상품 정보를 불러오지 못했습니다.'}</p>
+        {!notFound && (
+          <button type="button" className="underline" onClick={() => refetch()}>
+            다시 시도
+          </button>
+        )}
+      </div>
+    )
+  }
+
   return (
-    <Suspense fallback={<div>로딩중..</div>}>
-      {!product ? (
-        <p>존재 하지 않는 상품입니다.</p>
-      ) : (
         <div className="bg-white p-6">
           <div className="mb-4">
             <h2 className="text-xl font-semibold">상품 정보 수정</h2>
@@ -49,7 +63,5 @@ export default function ProductDetailPage() {
             }}
           />
         </div>
-      )}
-    </Suspense>
   )
 }

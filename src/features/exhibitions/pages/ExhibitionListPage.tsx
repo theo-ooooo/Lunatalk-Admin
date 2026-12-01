@@ -8,7 +8,7 @@ import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
 import { exhibitionMutation } from '../hooks/mutation/exhibition'
 
 export default function ExhibitionListPage() {
-  const { exhibitions } = useExhibitionsQuery()
+  const { exhibitions, isPending } = useExhibitionsQuery()
   const { deleteMutate } = exhibitionMutation()
 
   const handleDelete = (exhibitionId: number) => {
@@ -27,7 +27,9 @@ export default function ExhibitionListPage() {
         </Link>
       </div>
 
-      {!exhibitions || exhibitions.length === 0 ? (
+      {isPending ? (
+        <p className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm p-16 text-center text-sm text-muted-foreground">기획전 목록을 불러오는 중입니다...</p>
+      ) : !exhibitions || exhibitions.length === 0 ? (
         <div className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm p-16">
           <div className="text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
