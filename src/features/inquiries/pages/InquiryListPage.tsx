@@ -1,5 +1,4 @@
-import LoadingState from '@/components/feedback/LoadingState'
-import { useState, Suspense } from 'react'
+import { useState } from 'react'
 import type { InquiryListParams } from '../interface'
 import InquiryFilterForm from '../components/InquiryFilterForm'
 import InquiryListContent from '../components/InquiryListSection'
@@ -25,9 +24,7 @@ export default function InquiryListPage() {
 
       <InquiryFilterForm onSearch={handleSearch} />
 
-      <Suspense fallback={<LoadingState />}>
         <InquiryListContent page={page} filters={filters} setPage={setPage} />
-      </Suspense>
     </div>
   )
 }
