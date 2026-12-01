@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router'
 import { Table, TableHeader, TableHead, TableRow, TableBody, TableCell } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import dayjs from 'dayjs'
-import type { Inquiry } from '../interface'
+import type { Inquiry } from '../types'
 
 interface Props {
   inquiries: Inquiry[]

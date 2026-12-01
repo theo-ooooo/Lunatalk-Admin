@@ -1,15 +1,6 @@
-// src/components/shared/Sidebar.tsx
 import { Link, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
-import {
-  LayoutDashboard,
-  ShoppingCart,
-  Tag,
-  Users,
-  Package,
-  Calendar,
-  MessageSquare,
-} from 'lucide-react'
+import { LayoutDashboard, ShoppingCart, Tag, Users, Package, Calendar, MessageSquare } from 'lucide-react'
 
 const menu = [
   { label: '대시보드', path: '/', icon: LayoutDashboard },
@@ -53,16 +44,11 @@ export default function Sidebar({ onClose }: SidebarProps) {
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all group',
                 isActive
                   ? 'bg-blue-50 dark:bg-blue-950/20 text-blue-700 dark:text-blue-400 font-medium shadow-sm'
-                  : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-gray-100'
+                  : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-gray-100',
               )}
             >
               <Icon
-                className={cn(
-                  'w-5 h-5 transition-colors',
-                  isActive
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : 'text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300'
-                )}
+                className={cn('w-5 h-5 transition-colors', isActive ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300')}
               />
               <span className="text-sm">{label}</span>
             </Link>

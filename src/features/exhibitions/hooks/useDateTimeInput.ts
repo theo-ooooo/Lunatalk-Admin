@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { UseFormSetValue } from 'react-hook-form'
+import type { ExhibitionFormValues } from '../schemas'
 
-export function useDateTimeInput(field: 'startAt' | 'endAt', setValue: UseFormSetValue<any>) {
+export function useDateTimeInput(field: 'startAt' | 'endAt', setValue: UseFormSetValue<ExhibitionFormValues>) {
   const [date, setDate] = useState<Date>()
   const [time, setTime] = useState('00:00')
 
@@ -12,7 +13,7 @@ export function useDateTimeInput(field: 'startAt' | 'endAt', setValue: UseFormSe
       merged.setHours(h, m, 0, 0)
       setValue(field, merged, { shouldValidate: true })
     }
-  }, [date, time])
+  }, [date, time, field, setValue])
 
   return { date, time, setDate, setTime }
 }

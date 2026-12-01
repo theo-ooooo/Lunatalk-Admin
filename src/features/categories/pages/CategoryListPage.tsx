@@ -1,10 +1,11 @@
-import { useCategoriesQuery } from '../hooks/query/useCategoriesQuery'
+import { useQuery } from '@tanstack/react-query'
+import { categoryQueries } from '../queries'
 import CategoryTable from '../components/CategoryTable'
 import CategoryAddButton from '../components/CategoryAddButton'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function CategoryListPage() {
-  const { data: categories, isLoading, error } = useCategoriesQuery()
+  const { data: categories, isLoading, error } = useQuery(categoryQueries.list())
 
   if (isLoading) {
     return <LoadingState message="카테고리를 불러오는 중입니다..." />

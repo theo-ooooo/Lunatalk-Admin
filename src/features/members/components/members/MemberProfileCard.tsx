@@ -1,4 +1,4 @@
-import type { Member } from '../../interface'
+import type { Member } from '../../types'
 
 export default function MemberProfileCard({ member }: { member: Member }) {
   const fallbackImage = 'https://cdn-icons-png.flaticon.com/512/149/149071.png'

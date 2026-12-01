@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { useMemberList } from '../hooks/useMemberList'
+import { useQuery } from '@tanstack/react-query'
+import { memberQueries } from '../queries'
 import MemberTable from '../components/members/MemberTable'
 import Pagination from '@/components/shared/Pagination'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function MemberListPage() {
   const [page, setPage] = useState(0)
-  const { data, isLoading, error } = useMemberList(page)
+  const { data, isLoading, error } = useQuery(memberQueries.list(page))
 
   if (isLoading) {
     return <LoadingState message="회원 목록을 불러오는 중입니다..." />

@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { useInquiryDetail } from '../hooks/query/useInquiryDetail'
+import { useQuery } from '@tanstack/react-query'
+import { inquiryQueries } from '../queries'
 import InquiryDetailSection from '../components/InquiryDetailSection'
 import { ArrowLeft } from 'lucide-react'
 import LoadingState from '@/components/feedback/LoadingState'
@@ -9,7 +10,7 @@ export default function InquiryDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const inquiryId = id ? parseInt(id, 10) : 0
-  const { data: inquiry, isLoading } = useInquiryDetail(inquiryId)
+  const { data: inquiry, isLoading } = useQuery(inquiryQueries.detail(inquiryId))
 
   if (isLoading) {
     return <LoadingState message="문의를 불러오는 중입니다..." />

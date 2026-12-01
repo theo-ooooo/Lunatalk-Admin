@@ -3,7 +3,7 @@ import { AlertDialog, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, 
 import { Button } from '@/components/ui/button'
 import { Trash2 } from 'lucide-react'
 
-import { useCategoryMutations } from '../hooks/useCategoryMutations'
+import { useDeleteCategory } from '../mutations'
 
 interface Props {
   categoryId: number
@@ -13,9 +13,7 @@ interface Props {
 export default function CategoryDeleteButton({ categoryId, categoryName }: Props) {
   const [open, setOpen] = useState(false)
 
-  const {
-    deleteMutation: { mutate, isPending },
-  } = useCategoryMutations()
+  const { mutate, isPending } = useDeleteCategory()
 
   return (
     <>

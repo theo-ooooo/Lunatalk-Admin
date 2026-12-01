@@ -1,12 +1,13 @@
 import { useParams } from 'react-router'
 
-import { useMemberDetail } from '../../hooks/useMemberDetail'
+import { useQuery } from '@tanstack/react-query'
+import { memberQueries } from '../../queries'
 import MemberProfileCard from './MemberProfileCard'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function MemberDetailSection() {
   const { id } = useParams()
-  const { data: member, error, isPending } = useMemberDetail(Number(id))
+  const { data: member, error, isPending } = useQuery(memberQueries.detail(Number(id)))
 
   if (isPending) return <LoadingState message="회원 정보를 불러오는 중입니다..." />
 
@@ -17,7 +18,7 @@ export default function MemberDetailSection() {
   return (
     <>
       <h1 className="text-3xl font-bold mb-6">회원 상세</h1>
-        <MemberProfileCard member={member} />
+      <MemberProfileCard member={member} />
     </>
   )
 }

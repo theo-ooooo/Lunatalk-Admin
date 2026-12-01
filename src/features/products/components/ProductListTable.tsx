@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router'
 import { Table, TableHeader, TableHead, TableRow, TableBody, TableCell } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
-import type { Product } from '../interface'
+import type { Product } from '../types'
 
 interface Props {
   products: Product[]

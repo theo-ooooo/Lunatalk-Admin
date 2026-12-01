@@ -1,7 +1,7 @@
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
-import { useLoginForm } from '../hooks/useLogin'
+import { useLoginForm } from '../hooks/useLoginForm'
 import { Lock, User, LogIn } from 'lucide-react'
 
 export default function LoginPage() {
@@ -102,9 +102,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            © 2024 Lunatalk. All rights reserved.
-          </p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">© 2024 Lunatalk. All rights reserved.</p>
         </div>
       </div>
     </div>

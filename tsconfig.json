@@ -4,10 +4,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@Components/*": ["./src/components/*"],
-      "@Features/*": ["./src/features/*"],
-      "@Layouts//*": ["./src/layouts/*"]
+      "@/*": ["./src/*"]
     }
   }
 }

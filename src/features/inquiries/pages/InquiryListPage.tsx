@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import type { InquiryListParams } from '../interface'
+import type { InquiryListParams } from '../types'
 import InquiryFilterForm from '../components/InquiryFilterForm'
-import InquiryListContent from '../components/InquiryListSection'
+import InquiryListSection from '../components/InquiryListSection'
 
 export default function InquiryListPage() {
   const [page, setPage] = useState(0)
@@ -24,7 +24,7 @@ export default function InquiryListPage() {
 
       <InquiryFilterForm onSearch={handleSearch} />
 
-        <InquiryListContent page={page} filters={filters} setPage={setPage} />
+      <InquiryListSection page={page} filters={filters} setPage={setPage} />
     </div>
   )
 }

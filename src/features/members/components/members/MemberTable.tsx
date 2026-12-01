@@ -2,7 +2,7 @@
 
 import { useNavigate } from 'react-router'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import type { Member } from '../../interface/index'
+import type { Member } from '../../types'
 
 export default function MemberTable({ members }: { members: Member[] }) {
   const navigate = useNavigate()
@@ -23,19 +23,13 @@ export default function MemberTable({ members }: { members: Member[] }) {
           </TableHeader>
           <TableBody>
             {members.map((member) => (
-              <TableRow
-                key={member.memberId}
-                onClick={() => navigate(`/members/${member.memberId}`)}
-                className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b"
-              >
+              <TableRow key={member.memberId} onClick={() => navigate(`/members/${member.memberId}`)} className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b">
                 <TableCell className="font-mono text-xs text-gray-500 dark:text-gray-400">#{member.memberId}</TableCell>
                 <TableCell className="text-gray-900 dark:text-gray-100 text-xs sm:text-sm">{member.username}</TableCell>
                 <TableCell className="text-gray-900 dark:text-gray-100 text-xs sm:text-sm">{member.nickname}</TableCell>
                 <TableCell className="text-gray-700 dark:text-gray-300 text-xs sm:text-sm">{member.email}</TableCell>
                 <TableCell className="text-gray-700 dark:text-gray-300 text-xs sm:text-sm">{member.phone}</TableCell>
-                <TableCell className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                  {new Date(member.createdAt).toLocaleString()}
-                </TableCell>
+                <TableCell className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{new Date(member.createdAt).toLocaleString()}</TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -6,7 +6,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { ChevronDown, Filter } from 'lucide-react'
 
-import type { OrderFilterParams } from '../../interface'
+import type { OrderFilterParams } from '../../types'
 
 interface Props {
   onSearch: (filters: OrderFilterParams) => void
@@ -64,10 +64,7 @@ export default function OrderFilterForm({ onSearch }: Props) {
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm mb-4 sm:mb-6">
       <CollapsibleTrigger asChild>
-        <Button
-          variant="ghost"
-          className="w-full justify-between p-4 sm:p-6 hover:bg-gray-50 dark:hover:bg-gray-800"
-        >
+        <Button variant="ghost" className="w-full justify-between p-4 sm:p-6 hover:bg-gray-50 dark:hover:bg-gray-800">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-gray-600 dark:text-gray-400" />
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">필터 검색</span>
@@ -80,43 +77,19 @@ export default function OrderFilterForm({ onSearch }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">주문번호</label>
-              <Input
-                className="bg-white dark:bg-gray-800 text-sm"
-                name="orderNumber"
-                placeholder="주문번호 검색"
-                value={form.orderNumber}
-                onChange={handleChange}
-              />
+              <Input className="bg-white dark:bg-gray-800 text-sm" name="orderNumber" placeholder="주문번호 검색" value={form.orderNumber} onChange={handleChange} />
             </div>
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">이메일</label>
-              <Input
-                className="bg-white dark:bg-gray-800 text-sm"
-                name="email"
-                placeholder="이메일 검색"
-                value={form.email}
-                onChange={handleChange}
-              />
+              <Input className="bg-white dark:bg-gray-800 text-sm" name="email" placeholder="이메일 검색" value={form.email} onChange={handleChange} />
             </div>
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">전화번호</label>
-              <Input
-                className="bg-white dark:bg-gray-800 text-sm"
-                name="phone"
-                placeholder="전화번호 검색"
-                value={form.phone}
-                onChange={handleChange}
-              />
+              <Input className="bg-white dark:bg-gray-800 text-sm" name="phone" placeholder="전화번호 검색" value={form.phone} onChange={handleChange} />
             </div>
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">아이디</label>
-              <Input
-                className="bg-white dark:bg-gray-800 text-sm"
-                name="username"
-                placeholder="아이디 검색"
-                value={form.username}
-                onChange={handleChange}
-              />
+              <Input className="bg-white dark:bg-gray-800 text-sm" name="username" placeholder="아이디 검색" value={form.username} onChange={handleChange} />
             </div>
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">주문 상태</label>
@@ -138,7 +111,9 @@ export default function OrderFilterForm({ onSearch }: Props) {
             <Button type="button" variant="outline" onClick={handleReset} className="w-full sm:w-auto text-sm">
               초기화
             </Button>
-            <Button type="submit" className="w-full sm:w-auto text-sm">검색</Button>
+            <Button type="submit" className="w-full sm:w-auto text-sm">
+              검색
+            </Button>
           </div>
         </form>
       </CollapsibleContent>

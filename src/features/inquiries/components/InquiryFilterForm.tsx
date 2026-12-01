@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { ChevronDown, Filter } from 'lucide-react'
-import type { InquiryListParams } from '../interface'
+import type { InquiryListParams, InquiryStatus, InquiryType } from '../types'
 
 interface Props {
   onSearch: (filters: InquiryListParams) => void
@@ -46,10 +46,7 @@ export default function InquiryFilterForm({ onSearch }: Props) {
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm mb-4 sm:mb-6">
       <CollapsibleTrigger asChild>
-        <Button
-          variant="ghost"
-          className="w-full justify-between p-4 sm:p-6 hover:bg-gray-50 dark:hover:bg-gray-800"
-        >
+        <Button variant="ghost" className="w-full justify-between p-4 sm:p-6 hover:bg-gray-50 dark:hover:bg-gray-800">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-gray-600 dark:text-gray-400" />
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">필터 검색</span>
@@ -67,7 +64,7 @@ export default function InquiryFilterForm({ onSearch }: Props) {
 
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">문의 타입</label>
-              <Select value={form.type || undefined} onValueChange={(val) => setForm({ ...form, type: val as any })}>
+              <Select value={form.type || undefined} onValueChange={(val) => setForm({ ...form, type: val as InquiryType })}>
                 <SelectTrigger className="bg-white dark:bg-gray-800 text-sm">
                   <SelectValue placeholder="전체" />
                 </SelectTrigger>
@@ -81,7 +78,7 @@ export default function InquiryFilterForm({ onSearch }: Props) {
 
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">처리 상태</label>
-              <Select value={form.status || undefined} onValueChange={(val) => setForm({ ...form, status: val as any })}>
+              <Select value={form.status || undefined} onValueChange={(val) => setForm({ ...form, status: val as InquiryStatus })}>
                 <SelectTrigger className="bg-white dark:bg-gray-800 text-sm">
                   <SelectValue placeholder="전체" />
                 </SelectTrigger>

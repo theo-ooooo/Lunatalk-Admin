@@ -1,5 +1,5 @@
 import { Table, TableHeader, TableHead, TableRow, TableBody, TableCell } from '@/components/ui/table'
-import type { Order } from '@/features/orders/interface'
+import type { Order } from '@/features/orders/types'
 
 export default function MemberOrderTable({ orders }: { orders: Order[] }) {
   return (
