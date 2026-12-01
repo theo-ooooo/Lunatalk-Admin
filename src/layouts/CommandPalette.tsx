@@ -55,7 +55,8 @@ export default function CommandPalette({ open, onOpenChange }: CommandPalettePro
     >
       <CommandInput placeholder="화면 이름이나 주문번호를 입력하세요..." value={search} onValueChange={setSearch} />
       <CommandList>
-        <CommandEmpty>검색 결과가 없습니다.</CommandEmpty>
+        {/* 주문 바로가기가 보일 때는 '결과 없음' 을 띄우지 않는다 */}
+        {!looksLikeOrderNumber && <CommandEmpty>검색 결과가 없습니다.</CommandEmpty>}
 
         {looksLikeOrderNumber && (
           <CommandGroup heading="주문 바로가기" forceMount>
