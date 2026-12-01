@@ -3,11 +3,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoryQueries } from '@/features/categories/queries'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
+import FormField from '@/components/shared/FormField'
+import type { ProductFormValues } from '../types'
 
 export default function CategorySelect() {
   return (
-    <div className="space-y-1">
-      <label className="block text-sm font-medium">카테고리</label>
+    <FormField label="카테고리">
       {/* 카테고리 목록을 불러오는 동안에도 폼의 나머지는 바로 보이도록 이 영역만 따로 기다린다 */}
       <AsyncBoundary
         pendingFallback={
@@ -22,15 +23,13 @@ export default function CategorySelect() {
       >
         <CategorySelectField />
       </AsyncBoundary>
-    </div>
+    </FormField>
   )
 }
 
 function CategorySelectField() {
   const { data: categories } = useSuspenseQuery(categoryQueries.list())
-  const form = useFormContext()
-  if (!form) return null // 혹은 fallback 처리
-
+  const form = useFormContext<ProductFormValues>()
   const selectedCategoryId = form.watch('categoryId')
 
   return (

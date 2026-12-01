@@ -4,7 +4,7 @@ import type { VISIBILITY } from '@/types/common'
 
 interface VisibilitySelectProps {
   id?: string
-  value: VISIBILITY | undefined
+  value: string | undefined
   onValueChange: (value: VISIBILITY) => void
   disabled?: boolean
 }
