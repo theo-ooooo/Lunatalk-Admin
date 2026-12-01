@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import { Input } from '@/components/ui/input'
 import { getPresignedUrl, uploadCompleteImage, uploadToPresignedUrl, deleteImage } from '../api'
 import type { ProductImage } from '../types'
+import { toImageUrl } from '@/constants/image'
 import ProductImageDeleteButton from './ProductImageDeleteButton'
 
 interface Props {
@@ -102,7 +103,7 @@ export default function ProductImageUploader({ productId, imageType, label, init
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
           {previews.map((img) => (
             <div key={img.imageKey} className="relative">
-              <img src={`https://lunatalk-images.s3.ap-northeast-2.amazonaws.com/${img.imageUrl}`} alt="미리보기" className="w-full aspect-square object-cover rounded-md border" />
+              <img src={toImageUrl(img.imageUrl)} alt="미리보기" className="w-full aspect-square object-cover rounded-md border" />
               <ProductImageDeleteButton onConfirm={() => handleDelete(img.imageKey)} />
             </div>
           ))}
