@@ -9,18 +9,18 @@ export const useOrderMutations = (orderNumber: string) => {
     queryClient.invalidateQueries({ queryKey: ordersKey.detail(orderNumber) })
   }
 
-  const orderMutaion = useMutation({
+  const orderMutation = useMutation({
     mutationFn: async (data: { orderNumber: string } & UpdateOrderParams) => await updateOrder(data),
     onSuccess: invalidateQueries,
   })
 
-  const deliveryMutaion = useMutation({
+  const deliveryMutation = useMutation({
     mutationFn: async (data: { deliveryId: number } & UpdateDeliveryParams) => await updateDelivery(data),
     onSuccess: invalidateQueries,
   })
 
   return {
-    orderMutaion,
-    deliveryMutaion,
+    orderMutation,
+    deliveryMutation,
   }
 }

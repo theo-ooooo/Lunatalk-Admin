@@ -1,4 +1,3 @@
-// src/components/shared/Header.tsx
 import { useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { LogOut, Bell, Settings, Menu } from 'lucide-react'

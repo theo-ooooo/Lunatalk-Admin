@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { createProduct, deleteProduct, updatePorduct } from '../../api/productApi'
+import { createProduct, deleteProduct, updateProduct } from '../../api/productApi'
 import { useNavigate } from 'react-router'
 import type { FormValues, ProductCreateAndUpdateRequest } from '../../interface'
 
@@ -24,7 +24,7 @@ const productMutation = (productId?: number) => {
         ...data,
         colors: data.colors.map((c) => c.value),
       }
-      return updatePorduct({ ...updatedData, productId })
+      return updateProduct({ ...updatedData, productId })
     },
   })
   const { mutate: deleteMutate } = useMutation({

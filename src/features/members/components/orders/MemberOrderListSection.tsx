@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import MemberOrderTable from './MemberOrderTable'
-import OrderPagination from './OrderPagination'
+import MemberOrderPagination from './MemberOrderPagination'
 import { useMemberOrders } from '../../hooks/useMemberOrders'
 import LoadingState from '@/components/feedback/LoadingState'
 
-export default function OrderListSection() {
+export default function MemberOrderListSection() {
   const { id } = useParams()
   const [page, setPage] = useState(0)
 
@@ -19,7 +19,7 @@ export default function OrderListSection() {
       <h2 className="text-xl font-semibold mb-3">주문 내역</h2>
       <div className="border rounded-xl p-4 bg-white shadow-sm">
         <MemberOrderTable orders={data.content} />
-        <OrderPagination currentPage={data.number} totalPages={data.totalPages} onPageChange={setPage} />
+        <MemberOrderPagination currentPage={data.number} totalPages={data.totalPages} onPageChange={setPage} />
       </div>
     </div>
   )

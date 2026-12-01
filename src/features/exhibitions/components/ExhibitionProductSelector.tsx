@@ -12,7 +12,7 @@ interface Props {
   error?: string
 }
 
-export default function ProductSelector({ products, selected, onSelect, onRemove, onClear, error }: Props) {
+export default function ExhibitionProductSelector({ products, selected, onSelect, onRemove, onClear, error }: Props) {
   return (
     <div className="space-y-2">
       <Label>상품 선택</Label>

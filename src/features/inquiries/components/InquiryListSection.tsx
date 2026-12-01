@@ -10,7 +10,7 @@ interface Props {
   setPage: (page: number) => void
 }
 
-export default function InquiryListContent({ page, filters, setPage }: Props) {
+export default function InquiryListSection({ page, filters, setPage }: Props) {
   const { data, isLoading } = useInquiriesQuery({
     ...filters,
     page,

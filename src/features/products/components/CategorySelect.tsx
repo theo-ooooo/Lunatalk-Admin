@@ -2,7 +2,7 @@ import { useFormContext } from 'react-hook-form'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useCategoriesQuery } from '@/features/categories/hooks/query/useCategoriesQuery'
 
-export function CategorySelect() {
+export default function CategorySelect() {
   const { data: categories = [] } = useCategoriesQuery()
   const form = useFormContext()
   if (!form) return null // 혹은 fallback 처리

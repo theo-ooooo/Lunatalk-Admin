@@ -6,7 +6,7 @@ import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@
 import type { FormValues, Product } from '../interface'
 import productMutation from '../hooks/mutation/product'
 import ProductDeleteButton from './ProductDeleteButton'
-import { CategorySelect } from './CategorySelect'
+import CategorySelect from './CategorySelect'
 
 interface Props {
   product: Product

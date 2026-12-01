@@ -13,7 +13,7 @@ interface Props {
   categoryId: number
 }
 
-export default function CategoryEditDialog({ categoryId }: Props) {
+export default function CategoryEditButton({ categoryId }: Props) {
   const [open, setOpen] = useState(false)
   const [categoryName, setCategoryName] = useState('')
   const [visibility, setVisibility] = useState<VISIBILITY>(VISIBILITY.HIDDEN)

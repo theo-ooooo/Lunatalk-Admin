@@ -4,7 +4,7 @@ interface Props {
   onPageChange: (page: number) => void
 }
 
-export default function OrderPagination({ currentPage, totalPages, onPageChange }: Props) {
+export default function MemberOrderPagination({ currentPage, totalPages, onPageChange }: Props) {
   return (
     <div className="flex justify-center gap-2 mt-4">
       {Array.from({ length: totalPages }).map((_, i) => (

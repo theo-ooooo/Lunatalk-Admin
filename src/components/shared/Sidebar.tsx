@@ -1,4 +1,3 @@
-// src/components/shared/Sidebar.tsx
 import { Link, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
 import { LayoutDashboard, ShoppingCart, Tag, Users, Package, Calendar, MessageSquare } from 'lucide-react'

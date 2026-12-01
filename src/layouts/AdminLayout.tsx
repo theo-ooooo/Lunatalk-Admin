@@ -1,4 +1,3 @@
-// src/layouts/AdminLayout.tsx
 import { useState } from 'react'
 import Sidebar from '@/components/shared/Sidebar'
 import Header from '@/components/shared/Header'

@@ -4,7 +4,7 @@ import type { OrderFilterParams } from '../../interface'
 import OrderTable from './OrderTable'
 import LoadingState from '@/components/feedback/LoadingState'
 
-export default function OrderListContent({ page, filters, setPage }: { page: number; filters: OrderFilterParams; setPage: (p: number) => void }) {
+export default function OrderListSection({ page, filters, setPage }: { page: number; filters: OrderFilterParams; setPage: (p: number) => void }) {
   const { data, isPending } = useOrderList({ page, ...filters })
 
   if (isPending) {

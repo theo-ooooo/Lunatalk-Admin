@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select'
 import productMutation from '../hooks/mutation/product'
 import type { FormValues } from '../interface'
-import { CategorySelect } from './CategorySelect'
+import CategorySelect from './CategorySelect'
 
 const visibilityOptions = [
   { value: 'VISIBLE', label: '노출' },

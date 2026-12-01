@@ -10,7 +10,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
 import { VISIBILITY } from '@/interface/common'
 import { useDateTimeInput } from '../hooks/useDateTimeInput'
-import ProductSelector from '../components/ExhibitionProductSeleter'
+import ExhibitionProductSelector from '../components/ExhibitionProductSelector'
 import { type FormValues, exhibitionSchema } from '../hooks/schema'
 import { useExhibitionSubmit } from '../hooks/useExhibitionSubmit'
 import ExhibitionDateTimeInput from '../components/ExhibitionDateTimeInput'
@@ -76,7 +76,7 @@ export default function ExhibitionCreatePage() {
 
           <ExhibitionDateTimeInput label="종료일시" date={endDate} time={endTime} setDate={setEndDate} setTime={setEndTime} error={errors.endAt?.message} />
 
-          <ProductSelector
+          <ExhibitionProductSelector
             products={products?.content ?? []}
             selected={productIds}
             onSelect={handleSelectProduct}

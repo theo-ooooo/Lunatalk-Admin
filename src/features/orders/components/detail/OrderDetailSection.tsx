@@ -23,8 +23,8 @@ export default function OrderDetailSection({ orderDetail }: Props) {
   }, [orderDetail.status])
 
   const {
-    orderMutaion: { mutate: orderMutate, isPending: isOrderPending },
-    deliveryMutaion: { mutate: deliveryMutate, isPending: isDeliveryPending },
+    orderMutation: { mutate: orderMutate, isPending: isOrderPending },
+    deliveryMutation: { mutate: deliveryMutate, isPending: isDeliveryPending },
   } = useOrderMutations(orderDetail.orderNumber)
 
   const handleOrderStatusSave = () => {

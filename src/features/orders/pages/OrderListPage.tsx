@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { OrderFilterParams } from '../interface'
 import OrderFilterForm from '../components/list/OrderFilterForm'
-import OrderListContent from '../components/list/OrderListSection'
+import OrderListSection from '../components/list/OrderListSection'
 import PaymentStatisticsAggregateButton from '../components/list/PaymentStatisticsAggregateButton'
 
 export default function OrderListPage() {
@@ -25,7 +25,7 @@ export default function OrderListPage() {
 
       <OrderFilterForm onSearch={handleSearch} />
 
-      <OrderListContent page={page} filters={filters} setPage={setPage} />
+      <OrderListSection page={page} filters={filters} setPage={setPage} />
     </div>
   )
 }
