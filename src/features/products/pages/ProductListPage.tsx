@@ -9,7 +9,7 @@ export default function ProductListPage() {
   const navigate = useNavigate()
   const [page, setPage] = useState(0)
 
-  const { data } = useProductsQuery(page)
+  const { data, isPending } = useProductsQuery(page)
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -22,7 +22,11 @@ export default function ProductListPage() {
           + 상품 등록
         </Button>
       </div>
-      <ProductListTable products={data?.content ?? []} />
+      {isPending ? (
+        <p className="p-16 text-center text-sm text-muted-foreground">상품 목록을 불러오는 중입니다...</p>
+      ) : (
+        <ProductListTable products={data?.content ?? []} />
+      )}
       <Pagination currentPage={page} totalPages={data?.totalPages ?? 1} onPageChange={setPage} />
     </div>
   )
