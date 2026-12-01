@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { ORDER_STATUSES } from '../../constants'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { ChevronDown, Filter } from 'lucide-react'
@@ -124,11 +125,11 @@ export default function OrderFilterForm({ onSearch }: Props) {
                   <SelectValue placeholder="전체" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ORDERED">주문완료</SelectItem>
-                  <SelectItem value="PAYMENT_FAILED">결제실패</SelectItem>
-                  <SelectItem value="CANCELLED">결제취소</SelectItem>
-                  <SelectItem value="SHIPPED">배송중</SelectItem>
-                  <SelectItem value="DELIVERED">배송완료</SelectItem>
+                  {ORDER_STATUSES.map((s) => (
+                    <SelectItem key={s.value} value={s.value}>
+                      {s.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
