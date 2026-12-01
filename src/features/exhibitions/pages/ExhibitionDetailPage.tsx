@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { exhibitionQueries } from '../queries'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -9,29 +9,18 @@ import dayjs from 'dayjs'
 import { Link } from 'react-router'
 import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
 import { useDeleteExhibition } from '../mutations'
-import LoadingState from '@/components/feedback/LoadingState'
+
+// 로딩·404·오류 표시는 라우트 단위 경계(AdminLayout)가 담당한다
 export default function ExhibitionDetailPage() {
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
   const navigate = useNavigate()
 
-  const { data: exhibition, isLoading, error } = useQuery(exhibitionQueries.detail(Number(exhibitionId)))
+  const { data: exhibition } = useSuspenseQuery(exhibitionQueries.detail(Number(exhibitionId)))
   const { mutate: deleteMutate } = useDeleteExhibition()
 
   const handleDelete = (exhibitionId: number) => {
     deleteMutate(exhibitionId)
     navigate('/exhibitions')
-  }
-
-  if (isLoading) {
-    return <LoadingState message="기획전을 불러오는 중입니다..." />
-  }
-
-  if (error || !exhibition) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-red-500">전시회를 찾을 수 없습니다.</div>
-      </div>
-    )
   }
 
   return (

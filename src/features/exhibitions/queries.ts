@@ -1,4 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
+import { productQueries } from '@/features/products/queries'
 import { getExhibition, getExhibitions } from './api'
 
 export const exhibitionKeys = {
@@ -19,6 +20,7 @@ export const exhibitionQueries = {
     queryOptions({
       queryKey: exhibitionKeys.detail(exhibitionId),
       queryFn: () => getExhibition(exhibitionId),
-      enabled: !!exhibitionId,
     }),
+  // 기획전에 담을 상품 선택 목록 (상품 목록 캐시를 그대로 공유한다)
+  productOptions: () => productQueries.list({ page: 0, size: 1000 }),
 }
