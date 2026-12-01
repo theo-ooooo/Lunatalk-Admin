@@ -1,42 +1,43 @@
-import { useNavigate } from 'react-router'
+import { Menu, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { LogOut, Bell, Settings, Menu } from 'lucide-react'
+import { Kbd } from '@/components/ui/kbd'
+import Breadcrumbs from './Breadcrumbs'
+import ThemeToggle from './ThemeToggle'
 
 interface HeaderProps {
-  onMenuClick?: () => void
+  onMenuClick: () => void
+  onOpenCommand: () => void
 }
 
-export default function Header({ onMenuClick }: HeaderProps) {
-  const navigate = useNavigate()
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
+// 상단 바: 모바일 메뉴 버튼 · 브레드크럼 · 명령 팔레트 · 테마
+export default function Header({ onMenuClick, onOpenCommand }: HeaderProps) {
   return (
-    <header className="fixed lg:static top-0 left-0 right-0 lg:left-auto lg:right-auto w-full h-14 sm:h-16 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-4 sm:px-6 shadow-sm z-30">
-      <div className="flex items-center gap-3 sm:gap-4">
-        {/* 모바일 메뉴 버튼 */}
-        <Button variant="ghost" size="icon" className="lg:hidden text-gray-600 dark:text-gray-400" onClick={onMenuClick}>
-          <Menu className="w-5 h-5" />
-        </Button>
-        <h1 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100">관리자 대시보드</h1>
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/70 sm:px-6 lg:px-8">
+      <Button variant="ghost" size="icon" className="-ml-2 size-8 lg:hidden" onClick={onMenuClick} aria-label="메뉴 열기">
+        <Menu />
+      </Button>
+
+      <div className="min-w-0 flex-1">
+        <Breadcrumbs />
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* 알림 버튼 (향후 구현) */}
-        <Button variant="ghost" size="icon" className="relative text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hidden sm:flex">
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-        </Button>
-
-        {/* 설정 버튼 (향후 구현) */}
-        <Button variant="ghost" size="icon" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hidden sm:flex">
-          <Settings className="w-5 h-5" />
-        </Button>
-
-        {/* 로그아웃 버튼 */}
-        <Button variant="outline" size="sm" onClick={() => navigate('/logout')} className="gap-1 sm:gap-2 text-xs sm:text-sm">
-          <LogOut className="w-3 h-3 sm:w-4 sm:h-4" />
-          <span className="hidden sm:inline">로그아웃</span>
-        </Button>
-      </div>
+      <Button
+        variant="outline"
+        onClick={onOpenCommand}
+        aria-label="검색 및 명령 팔레트 열기"
+        aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
+        className="h-8 gap-2 px-2.5 text-muted-foreground shadow-none sm:w-56 sm:justify-start lg:w-64"
+      >
+        <Search className="size-4" />
+        <span className="hidden text-sm font-normal sm:inline">검색 · 이동</span>
+        <span className="ml-auto hidden items-center gap-0.5 sm:flex">
+          <Kbd>{isMac ? '⌘' : 'Ctrl'}</Kbd>
+          <Kbd>K</Kbd>
+        </span>
+      </Button>
+      <ThemeToggle />
     </header>
   )
 }
