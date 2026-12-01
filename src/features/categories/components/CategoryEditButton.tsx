@@ -26,8 +26,8 @@ export default function CategoryEditButton({ categoryId }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="flex items-center gap-1">
-          <Pencil className="w-4 h-4" /> 수정
+        <Button variant="outline" size="sm">
+          <Pencil /> 수정
         </Button>
       </DialogTrigger>
       <DialogContent>

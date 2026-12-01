@@ -1,52 +1,62 @@
-import { Package } from 'lucide-react'
+import { ImageOff, Package } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import DataTable, { type DataTableColumn } from '@/components/shared/DataTable'
 import EmptyState from '@/components/shared/EmptyState'
+import StatusBadge from '@/components/shared/StatusBadge'
+import { VISIBILITY_BADGE } from '@/constants/visibility'
 import { toImageUrl } from '@/constants/image'
 import type { Product } from '../types'
 
 const columns: DataTableColumn<Product>[] = [
   {
     key: 'thumbnail',
-    header: '썸네일',
-    headerClassName: 'min-w-[80px] sm:w-[100px]',
-    className: 'text-xs sm:text-sm',
+    header: <span className="sr-only">썸네일</span>,
+    headerClassName: 'w-[72px]',
+    className: 'py-2',
     cell: (product) => {
       const thumbnail = product.images.find((img) => img.imageType === 'PRODUCT_THUMBNAIL')?.imageUrl
       return thumbnail ? (
-        <img src={toImageUrl(thumbnail)} alt="썸네일" className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded-lg border border-gray-200 dark:border-gray-700" />
+        <img src={toImageUrl(thumbnail)} alt="" loading="lazy" className="size-10 rounded-md border object-cover" />
       ) : (
-        <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs text-gray-400 rounded-lg border border-gray-200 dark:border-gray-700">없음</div>
+        <div className="flex size-10 items-center justify-center rounded-md border bg-muted text-muted-foreground" aria-label="썸네일 없음">
+          <ImageOff className="size-4" aria-hidden />
+        </div>
       )
     },
   },
   {
     key: 'name',
     header: '상품명',
-    headerClassName: 'min-w-[150px]',
-    className: 'text-xs sm:text-sm',
-    cell: (product) => <div className="font-medium text-gray-900 dark:text-gray-100">{product.name}</div>,
+    headerClassName: 'min-w-[180px]',
+    className: 'text-sm',
+    cell: (product) => <div className="max-w-[26rem] truncate font-medium">{product.name}</div>,
   },
   {
     key: 'price',
     header: '가격',
-    headerClassName: 'min-w-[100px] sm:w-[120px]',
-    className: 'text-xs sm:text-sm',
-    cell: (product) => <span className="font-semibold text-gray-900 dark:text-gray-100">{product.price.toLocaleString()}원</span>,
+    headerClassName: 'min-w-[100px] sm:w-[120px] text-right',
+    className: 'text-right text-sm font-medium tabular-nums',
+    cell: (product) => `${product.price.toLocaleString()}원`,
+  },
+  {
+    key: 'quantity',
+    header: '재고',
+    headerClassName: 'min-w-[70px] sm:w-[90px] text-right',
+    className: 'text-right text-sm tabular-nums text-muted-foreground',
+    cell: (product) => product.quantity.toLocaleString(),
+  },
+  {
+    key: 'visibility',
+    header: '노출',
+    headerClassName: 'min-w-[80px] sm:w-[100px]',
+    cell: (product) => <StatusBadge value={product.visibility} map={VISIBILITY_BADGE} />,
   },
   {
     key: 'category',
     header: '카테고리',
     headerClassName: 'min-w-[100px] sm:w-[140px]',
-    className: 'text-xs sm:text-sm',
-    cell: (product) =>
-      product.category?.categoryName ? (
-        <Badge variant="outline" className="text-xs font-normal">
-          {product.category.categoryName}
-        </Badge>
-      ) : (
-        <span className="text-xs text-gray-400">없음</span>
-      ),
+    className: 'text-sm',
+    cell: (product) => (product.category?.categoryName ? product.category.categoryName : <span className="text-muted-foreground">-</span>),
   },
   {
     key: 'colors',
@@ -62,7 +72,7 @@ const columns: DataTableColumn<Product>[] = [
             </Badge>
           ))
         ) : (
-          <span className="text-xs text-gray-400">-</span>
+          <span className="text-muted-foreground">-</span>
         )}
       </div>
     ),

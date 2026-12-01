@@ -14,8 +14,8 @@ export default function CategoryDeleteButton({ categoryId, categoryName }: Props
   return (
     <ConfirmDialog
       trigger={
-        <Button variant="destructive" size="sm" className="flex items-center gap-1">
-          <Trash2 className="w-4 h-4" /> 삭제
+        <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
+          <Trash2 /> 삭제
         </Button>
       }
       title={`‘${categoryName}’ 카테고리를 삭제할까요?`}
