@@ -14,10 +14,17 @@ export default function MemberDetailPage() {
   usePrefetchQuery(memberQueries.orders(memberId, 0))
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <PageHeader title="회원 상세" backTo="/members" />
-      <MemberDetailSection memberId={memberId} />
-      <MemberOrderListSection memberId={memberId} />
+    <div className="space-y-5">
+      <PageHeader title="회원 상세" description="회원 정보와 주문 내역을 확인합니다." backTo="/members" backLabel="회원 목록" />
+      <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
+        {/* 모바일에서는 프로필이 먼저, 넓은 화면에서는 오른쪽에 둔다 */}
+        <div className="lg:sticky lg:top-20 lg:col-start-3 lg:row-start-1">
+          <MemberDetailSection memberId={memberId} />
+        </div>
+        <div className="min-w-0 lg:col-span-2 lg:row-start-1">
+          <MemberOrderListSection memberId={memberId} />
+        </div>
+      </div>
     </div>
   )
 }

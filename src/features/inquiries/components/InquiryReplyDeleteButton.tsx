@@ -8,7 +8,7 @@ export default function InquiryReplyDeleteButton({ inquiryId }: { inquiryId: num
   return (
     <ConfirmDialog
       trigger={
-        <Button variant="destructive" size="sm" disabled={isPending}>
+        <Button variant="ghost" size="sm" disabled={isPending} className="text-destructive hover:bg-destructive/10 hover:text-destructive">
           답변 삭제
         </Button>
       }

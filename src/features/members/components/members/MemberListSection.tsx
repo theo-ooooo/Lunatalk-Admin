@@ -9,7 +9,7 @@ export default function MemberListSection({ page, onPageChange }: { page: number
   return (
     <>
       <MemberTable members={data.content} />
-      <Pagination currentPage={data.number} totalPages={data.totalPages} onPageChange={onPageChange} />
+      <Pagination currentPage={data.number} totalPages={data.totalPages} totalElements={data.totalElements} onPageChange={onPageChange} />
     </>
   )
 }

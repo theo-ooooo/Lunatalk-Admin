@@ -23,7 +23,7 @@ interface DataTableProps<T> {
   renderSubRows?: (row: T) => ReactNode
   // rows 가 비었을 때 표 대신 보여줄 내용
   empty?: ReactNode
-  // card: 흰 카드로 감싼다, plain: 이미 카드 안에 있을 때
+  // card: 테두리 카드로 감싼다, plain: 이미 카드 안에 있을 때
   variant?: 'card' | 'plain'
   className?: string
 }
@@ -45,11 +45,19 @@ export default function DataTable<T>({ columns, rows, rowKey, getRowHref, getRow
   if (rows.length === 0 && empty) return <>{empty}</>
 
   const table = (
-    <Table>
+    <Table containerClassName={variant === 'card' ? 'xl:overflow-x-visible' : undefined}>
       <TableHeader>
-        <TableRow className="bg-gray-50 dark:bg-gray-800/50">
+        <TableRow className="border-b hover:bg-transparent">
           {columns.map((column) => (
-            <TableHead key={column.key} className={cn('font-semibold text-gray-700 dark:text-gray-300 text-xs sm:text-sm', column.headerClassName)}>
+            <TableHead
+              key={column.key}
+              className={cn(
+                'h-10 bg-muted/60 px-4 text-xs font-medium text-muted-foreground backdrop-blur supports-[backdrop-filter]:bg-muted/70',
+                // 페이지를 스크롤해도 머리글이 상단 바 아래에 붙어 있도록 한다 (가로 스크롤이 없는 넓은 화면)
+                variant === 'card' && 'xl:sticky xl:top-14 xl:z-10',
+                column.headerClassName,
+              )}
+            >
               {column.header}
             </TableHead>
           ))}
@@ -79,13 +87,13 @@ export default function DataTable<T>({ columns, rows, rowKey, getRowHref, getRow
             <Fragment key={rowKey(row)}>
               <TableRow
                 className={cn(
-                  'border-b hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors',
-                  href && 'cursor-pointer focus-visible:outline-none focus-visible:bg-gray-50 dark:focus-visible:bg-gray-800/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+                  'transition-colors hover:bg-muted/40',
+                  href && 'cursor-pointer focus-visible:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
                 )}
                 {...linkProps}
               >
                 {columns.map((column) => (
-                  <TableCell key={column.key} className={column.className}>
+                  <TableCell key={column.key} className={cn('h-12 px-4 py-2', column.className)}>
                     {column.cell(row)}
                   </TableCell>
                 ))}
@@ -100,5 +108,6 @@ export default function DataTable<T>({ columns, rows, rowKey, getRowHref, getRow
 
   if (variant === 'plain') return <div className={className}>{table}</div>
 
-  return <div className={cn('bg-white dark:bg-gray-900 rounded-lg border shadow-sm overflow-hidden', className)}>{table}</div>
+  // overflow-clip 은 스크롤 영역을 만들지 않아 머리글 sticky 가 페이지 기준으로 동작한다
+  return <div className={cn('overflow-clip rounded-xl border bg-card shadow-xs', className)}>{table}</div>
 }

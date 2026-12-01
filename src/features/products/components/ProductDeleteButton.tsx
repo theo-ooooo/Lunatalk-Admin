@@ -8,7 +8,7 @@ export default function ProductDeleteButton({ productId }: { productId: number }
   return (
     <ConfirmDialog
       trigger={
-        <Button type="button" variant="destructive">
+        <Button type="button" variant="ghost" className="mr-auto text-destructive hover:bg-destructive/10 hover:text-destructive">
           상품 삭제
         </Button>
       }

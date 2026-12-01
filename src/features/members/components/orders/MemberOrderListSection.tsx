@@ -6,6 +6,7 @@ import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 import PendingSection from '@/components/feedback/PendingSection'
 import Pagination from '@/components/shared/Pagination'
 import SectionCard from '@/components/shared/SectionCard'
+import TableSkeleton from '@/components/shared/TableSkeleton'
 
 export default function MemberOrderListSection({ memberId }: { memberId: number }) {
   const [page, setPage] = useState(0)
@@ -17,8 +18,8 @@ export default function MemberOrderListSection({ memberId }: { memberId: number 
   }
 
   return (
-    <SectionCard title="주문 내역">
-      <AsyncBoundary loadingMessage="주문 내역을 불러오는 중입니다..." resetKeys={[page]} className="py-12">
+    <SectionCard title="주문 내역" contentClassName="p-0 sm:p-0">
+      <AsyncBoundary pendingFallback={<TableSkeleton variant="plain" rows={5} columns={4} message="주문 내역을 불러오는 중입니다..." />} resetKeys={[page]} className="py-12">
         <PendingSection pending={isPending}>
           <MemberOrderList memberId={memberId} page={page} onPageChange={handlePageChange} />
         </PendingSection>
@@ -33,7 +34,11 @@ function MemberOrderList({ memberId, page, onPageChange }: { memberId: number; p
   return (
     <>
       <MemberOrderTable orders={data.content} />
-      <Pagination currentPage={data.number} totalPages={data.totalPages} onPageChange={onPageChange} />
+      {data.totalPages > 0 && (
+        <div className="border-t px-4 pb-3 sm:px-5">
+          <Pagination currentPage={data.number} totalPages={data.totalPages} totalElements={data.totalElements} onPageChange={onPageChange} />
+        </div>
+      )}
     </>
   )
 }

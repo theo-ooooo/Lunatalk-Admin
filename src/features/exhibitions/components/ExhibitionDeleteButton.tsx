@@ -20,7 +20,7 @@ export default function ExhibitionDeleteButton({ exhibitionId, exhibitionTitle, 
   return (
     <ConfirmDialog
       trigger={
-        <Button variant="destructive" size="sm">
+        <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
           삭제
         </Button>
       }

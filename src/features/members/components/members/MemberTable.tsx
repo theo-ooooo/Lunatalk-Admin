@@ -4,16 +4,16 @@ import EmptyState from '@/components/shared/EmptyState'
 import type { Member } from '../../types'
 
 const columns: DataTableColumn<Member>[] = [
-  { key: 'memberId', header: 'ID', headerClassName: 'min-w-[60px] sm:w-[80px]', className: 'font-mono text-xs text-gray-500 dark:text-gray-400', cell: (member) => `#${member.memberId}` },
-  { key: 'username', header: '로그인ID', headerClassName: 'min-w-[100px]', className: 'text-gray-900 dark:text-gray-100 text-xs sm:text-sm', cell: (member) => member.username },
-  { key: 'nickname', header: '닉네임', headerClassName: 'min-w-[100px]', className: 'text-gray-900 dark:text-gray-100 text-xs sm:text-sm', cell: (member) => member.nickname },
-  { key: 'email', header: '이메일', headerClassName: 'min-w-[150px]', className: 'text-gray-700 dark:text-gray-300 text-xs sm:text-sm', cell: (member) => member.email },
-  { key: 'phone', header: '휴대폰번호', headerClassName: 'min-w-[100px]', className: 'text-gray-700 dark:text-gray-300 text-xs sm:text-sm', cell: (member) => member.phone },
+  { key: 'memberId', header: 'ID', headerClassName: 'min-w-[60px] sm:w-[80px]', className: 'font-mono text-xs text-muted-foreground tabular-nums', cell: (member) => `#${member.memberId}` },
+  { key: 'username', header: '로그인ID', headerClassName: 'min-w-[100px]', className: 'text-sm font-medium', cell: (member) => member.username },
+  { key: 'nickname', header: '닉네임', headerClassName: 'min-w-[100px]', className: 'text-sm', cell: (member) => member.nickname },
+  { key: 'email', header: '이메일', headerClassName: 'min-w-[150px]', className: 'text-sm text-muted-foreground', cell: (member) => member.email },
+  { key: 'phone', header: '휴대폰번호', headerClassName: 'min-w-[100px]', className: 'text-sm text-muted-foreground tabular-nums', cell: (member) => member.phone },
   {
     key: 'createdAt',
     header: '가입일',
     headerClassName: 'min-w-[140px] sm:w-[180px]',
-    className: 'text-xs sm:text-sm text-gray-600 dark:text-gray-400',
+    className: 'text-sm text-muted-foreground tabular-nums',
     cell: (member) => new Date(member.createdAt).toLocaleString(),
   },
 ]

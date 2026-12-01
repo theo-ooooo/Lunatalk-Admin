@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import dayjs from 'dayjs'
 import { Layers } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import DataTable, { type DataTableColumn } from '@/components/shared/DataTable'
 import EmptyState from '@/components/shared/EmptyState'
@@ -16,10 +15,10 @@ const columns: DataTableColumn<Exhibition>[] = [
   {
     key: 'title',
     header: '제목',
-    headerClassName: 'min-w-[120px]',
-    className: 'text-xs sm:text-sm',
+    headerClassName: 'min-w-[160px]',
+    className: 'text-sm',
     cell: (exhibition) => (
-      <Link to={`/exhibitions/${exhibition.exhibitionId}`} className="font-medium text-blue-600 dark:text-blue-400 hover:underline">
+      <Link to={`/exhibitions/${exhibition.exhibitionId}`} className="font-medium hover:underline underline-offset-4">
         {exhibition.title}
       </Link>
     ),
@@ -28,7 +27,7 @@ const columns: DataTableColumn<Exhibition>[] = [
     key: 'period',
     header: '기간',
     headerClassName: 'min-w-[200px] sm:w-[300px]',
-    className: 'text-xs sm:text-sm text-gray-600 dark:text-gray-400',
+    className: 'text-sm text-muted-foreground tabular-nums',
     cell: (exhibition) => `${formatDateTime(exhibition.startAt)} ~ ${exhibition.endAt ? formatDateTime(exhibition.endAt) : '무기한'}`,
   },
   {
@@ -40,21 +39,17 @@ const columns: DataTableColumn<Exhibition>[] = [
   {
     key: 'productCount',
     header: '상품 수',
-    headerClassName: 'min-w-[80px] sm:w-[100px] text-center',
-    className: 'text-center',
-    cell: (exhibition) => (
-      <Badge variant="outline" className="text-xs font-normal">
-        {exhibition.products.length}개
-      </Badge>
-    ),
+    headerClassName: 'min-w-[80px] sm:w-[100px] text-right',
+    className: 'text-right tabular-nums text-sm',
+    cell: (exhibition) => `${exhibition.products.length}개`,
   },
   {
     key: 'actions',
-    header: '관리',
-    headerClassName: 'min-w-[150px] sm:w-[200px] text-center',
+    header: <span className="sr-only">관리</span>,
+    headerClassName: 'min-w-[150px] sm:w-[170px]',
     cell: (exhibition) => (
-      <div className="flex flex-col sm:flex-row gap-2 justify-center">
-        <Button asChild variant="outline" size="sm" className="w-full sm:w-auto text-xs">
+      <div className="flex justify-end gap-1.5">
+        <Button asChild variant="outline" size="sm">
           <Link to={`/exhibitions/${exhibition.exhibitionId}`}>상세보기</Link>
         </Button>
         <ExhibitionDeleteButton exhibitionId={exhibition.exhibitionId} exhibitionTitle={exhibition.title} />

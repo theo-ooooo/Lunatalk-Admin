@@ -10,15 +10,15 @@ const columns: DataTableColumn<Order>[] = [
   {
     key: 'orderNumber',
     header: '주문번호',
-    headerClassName: 'min-w-[140px] sm:w-[180px]',
-    className: 'font-mono text-xs sm:text-sm text-blue-600 dark:text-blue-400 font-medium',
+    headerClassName: 'min-w-[150px] sm:w-[180px]',
+    className: 'font-mono text-[13px] font-medium',
     cell: (order) => order.orderNumber,
   },
   {
     key: 'username',
     header: '회원',
-    headerClassName: 'min-w-[80px]',
-    className: 'text-gray-900 dark:text-gray-100 text-xs sm:text-sm',
+    headerClassName: 'min-w-[100px]',
+    className: 'text-sm',
     cell: (order) => order.username,
   },
   {
@@ -30,15 +30,15 @@ const columns: DataTableColumn<Order>[] = [
   {
     key: 'totalPrice',
     header: '총 금액',
-    headerClassName: 'min-w-[100px] sm:w-[140px] text-right',
-    className: 'text-right font-semibold text-green-700 dark:text-green-400 text-xs sm:text-sm',
+    headerClassName: 'min-w-[110px] sm:w-[140px] text-right',
+    className: 'text-right font-medium tabular-nums text-sm',
     cell: (order) => `${order.totalPrice.toLocaleString()}원`,
   },
   {
     key: 'createdAt',
     header: '주문일',
-    headerClassName: 'min-w-[120px] sm:w-[160px]',
-    className: 'text-xs sm:text-sm text-gray-600 dark:text-gray-400',
+    headerClassName: 'min-w-[130px] sm:w-[160px]',
+    className: 'text-sm text-muted-foreground tabular-nums',
     cell: (order) => format(new Date(order.createdAt), 'yyyy-MM-dd HH:mm'),
   },
 ]

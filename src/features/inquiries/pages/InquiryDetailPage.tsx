@@ -1,6 +1,8 @@
 import { useParams } from 'react-router'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import PageHeader from '@/components/shared/PageHeader'
+import StatusBadge from '@/components/shared/StatusBadge'
+import { INQUIRY_STATUS_BADGE } from '../constants'
 import { inquiryQueries } from '../queries'
 import InquiryDetailSection from '../components/InquiryDetailSection'
 
@@ -11,8 +13,8 @@ export default function InquiryDetailPage() {
   const { data: inquiry } = useSuspenseQuery(inquiryQueries.detail(inquiryId))
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <PageHeader title="문의 상세" description={`문의 #${inquiry.inquiryId}`} backTo="/inquiries" />
+    <div className="space-y-5">
+      <PageHeader title="문의 상세" description={`문의 #${inquiry.inquiryId}`} meta={<StatusBadge value={inquiry.status} map={INQUIRY_STATUS_BADGE} />} backTo="/inquiries" backLabel="문의 목록" />
       <InquiryDetailSection inquiry={inquiry} />
     </div>
   )

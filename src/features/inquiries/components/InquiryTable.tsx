@@ -7,13 +7,13 @@ import { INQUIRY_REPLY_BADGE, INQUIRY_STATUS_BADGE, INQUIRY_TYPE_BADGE } from '.
 import type { Inquiry } from '../types'
 
 const columns: DataTableColumn<Inquiry>[] = [
-  { key: 'inquiryId', header: 'ID', headerClassName: 'min-w-[60px] sm:w-[70px]', className: 'font-mono text-xs text-gray-500 dark:text-gray-400', cell: (inquiry) => `#${inquiry.inquiryId}` },
+  { key: 'inquiryId', header: 'ID', headerClassName: 'min-w-[60px] sm:w-[70px]', className: 'font-mono text-xs text-muted-foreground tabular-nums', cell: (inquiry) => `#${inquiry.inquiryId}` },
   {
     key: 'title',
     header: '제목',
-    headerClassName: 'min-w-[150px]',
-    className: 'text-xs sm:text-sm',
-    cell: (inquiry) => <div className="font-medium text-gray-900 dark:text-gray-100">{inquiry.title}</div>,
+    headerClassName: 'min-w-[180px]',
+    className: 'text-sm',
+    cell: (inquiry) => <div className="max-w-[28rem] truncate font-medium">{inquiry.title}</div>,
   },
   { key: 'type', header: '타입', headerClassName: 'min-w-[90px] sm:w-[110px]', className: 'text-xs sm:text-sm', cell: (inquiry) => <StatusBadge value={inquiry.type} map={INQUIRY_TYPE_BADGE} /> },
   {
@@ -27,14 +27,14 @@ const columns: DataTableColumn<Inquiry>[] = [
     key: 'member',
     header: '작성자',
     headerClassName: 'min-w-[100px] sm:w-[120px]',
-    className: 'text-xs sm:text-sm text-gray-700 dark:text-gray-300',
+    className: 'text-sm',
     cell: (inquiry) => inquiry.member.nickname || inquiry.member.username,
   },
   {
     key: 'createdAt',
     header: '작성일시',
     headerClassName: 'min-w-[140px] sm:w-[160px]',
-    className: 'text-xs sm:text-sm text-gray-500 dark:text-gray-400',
+    className: 'text-sm text-muted-foreground tabular-nums',
     cell: (inquiry) => dayjs(inquiry.createdAt).format('YYYY-MM-DD HH:mm'),
   },
   {

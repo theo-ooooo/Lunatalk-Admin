@@ -8,9 +8,9 @@ export default function OrderListSection({ page, filters, setPage }: { page: num
   const { data } = useSuspenseQuery(orderQueries.list({ page, ...filters }))
 
   return (
-    <div className="space-y-4">
+    <div>
       <OrderTable orders={data.content} />
-      <Pagination currentPage={data.number} totalPages={data.totalPages} onPageChange={setPage} />
+      <Pagination currentPage={data.number} totalPages={data.totalPages} totalElements={data.totalElements} onPageChange={setPage} />
     </div>
   )
 }

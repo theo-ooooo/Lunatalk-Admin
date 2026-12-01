@@ -1,6 +1,6 @@
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Card, CardContent, CardFooter } from '@/components/ui/card'
+import SectionCard from '@/components/shared/SectionCard'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -48,19 +48,22 @@ export default function ExhibitionForm({ defaultValues, onSubmit, submitLabel, p
   const endAt = useDateTimeInput('endAt', setValue, defaultValues?.endAt)
 
   return (
-    <Card>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <CardContent className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <SectionCard title="기본 정보">
+        <div className="space-y-5">
           <FormField label="기획전 제목" htmlFor="title" error={errors.title?.message}>
             <Input id="title" {...register('title')} />
           </FormField>
 
           <FormField label="기획전 설명" htmlFor="description">
-            <Textarea id="description" {...register('description')} />
+            <Textarea id="description" rows={3} {...register('description')} />
           </FormField>
 
-          <div className="flex items-center justify-between">
-            <Label htmlFor="visibility">노출 여부</Label>
+          <div className="flex items-center justify-between gap-4 rounded-lg border bg-muted/30 px-4 py-3">
+            <div>
+              <Label htmlFor="visibility">노출 여부</Label>
+              <p className="mt-0.5 text-xs text-muted-foreground">끄면 쇼핑몰에 보이지 않습니다.</p>
+            </div>
             <Controller
               control={control}
               name="visibility"
@@ -69,39 +72,45 @@ export default function ExhibitionForm({ defaultValues, onSubmit, submitLabel, p
               )}
             />
           </div>
+        </div>
+      </SectionCard>
 
+      <SectionCard title="진행 기간">
+        <div className="space-y-6">
           <ExhibitionDateTimeInput label="시작일시" date={startAt.date} time={startAt.time} setDate={startAt.setDate} setTime={startAt.setTime} error={errors.startAt?.message} />
-
           <ExhibitionDateTimeInput label="종료일시" date={endAt.date} time={endAt.time} setDate={endAt.setDate} setTime={endAt.setTime} error={errors.endAt?.message} />
+        </div>
+      </SectionCard>
 
-          <Controller
-            control={control}
-            name="productIds"
-            render={({ field, fieldState }) => (
-              <ExhibitionProductSelector
-                selected={field.value}
-                onSelect={(id) => {
-                  if (!field.value.includes(id)) field.onChange([...field.value, id])
-                }}
-                onRemove={(id) => field.onChange(field.value.filter((productId) => productId !== id))}
-                onClear={() => field.onChange([])}
-                error={fieldState.error?.message}
-              />
-            )}
-          />
-        </CardContent>
-
-        <CardFooter className="justify-end gap-2 mt-6">
-          {onCancel && (
-            <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
-              취소
-            </Button>
+      <SectionCard title="전시 상품">
+        <Controller
+          control={control}
+          name="productIds"
+          render={({ field, fieldState }) => (
+            <ExhibitionProductSelector
+              selected={field.value}
+              onSelect={(id) => {
+                if (!field.value.includes(id)) field.onChange([...field.value, id])
+              }}
+              onRemove={(id) => field.onChange(field.value.filter((productId) => productId !== id))}
+              onClear={() => field.onChange([])}
+              error={fieldState.error?.message}
+            />
           )}
-          <Button type="submit" className="w-32" disabled={isSubmitting}>
-            {isSubmitting && pendingLabel ? pendingLabel : submitLabel}
+        />
+      </SectionCard>
+
+      {/* 긴 폼이라 저장 버튼을 화면 아래에 붙여 둔다 */}
+      <div className="sticky bottom-0 z-10 -mx-4 flex justify-end gap-2 border-t bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-4">
+        {onCancel && (
+          <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
+            취소
           </Button>
-        </CardFooter>
-      </form>
-    </Card>
+        )}
+        <Button type="submit" className="min-w-32" disabled={isSubmitting}>
+          {isSubmitting && pendingLabel ? pendingLabel : submitLabel}
+        </Button>
+      </div>
+    </form>
   )
 }

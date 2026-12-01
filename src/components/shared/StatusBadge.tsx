@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 
 export type StatusTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
@@ -13,11 +12,19 @@ export interface StatusStyle {
 export type StatusMap<K extends string = string> = Record<K, StatusStyle>
 
 const TONE_CLASS: Record<StatusTone, string> = {
-  neutral: 'border-transparent bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
-  info: 'border-transparent bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  success: 'border-transparent bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  warning: 'border-transparent bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-  danger: 'border-transparent bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
+  neutral: 'bg-zinc-100 text-zinc-700 ring-zinc-500/15 dark:bg-zinc-500/15 dark:text-zinc-300 dark:ring-zinc-400/20',
+  info: 'bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-400/25',
+  success: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/25',
+  warning: 'bg-amber-50 text-amber-800 ring-amber-600/25 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/25',
+  danger: 'bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-400/25',
+}
+
+const DOT_CLASS: Record<StatusTone, string> = {
+  neutral: 'bg-zinc-400',
+  info: 'bg-sky-500',
+  success: 'bg-emerald-500',
+  warning: 'bg-amber-500',
+  danger: 'bg-rose-500',
 }
 
 interface StatusBadgeProps {
@@ -30,10 +37,18 @@ interface StatusBadgeProps {
 export default function StatusBadge({ value, map, className }: StatusBadgeProps) {
   if (!value) return null
   const style: StatusStyle | undefined = map[value]
+  const tone = style?.tone
 
   return (
-    <Badge variant="outline" className={cn('text-xs font-normal', style?.tone && TONE_CLASS[style.tone], className)}>
+    <span
+      className={cn(
+        'inline-flex h-5 shrink-0 items-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap ring-1 ring-inset',
+        tone ? TONE_CLASS[tone] : 'bg-transparent text-muted-foreground ring-border',
+        className,
+      )}
+    >
+      {tone && <span className={cn('size-1.5 rounded-full', DOT_CLASS[tone])} aria-hidden />}
       {style?.label ?? value}
-    </Badge>
+    </span>
   )
 }
