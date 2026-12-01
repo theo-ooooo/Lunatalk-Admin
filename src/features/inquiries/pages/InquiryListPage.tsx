@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import type { InquiryListParams } from '../types'
 import InquiryFilterForm from '../components/InquiryFilterForm'
 import InquiryListSection from '../components/InquiryListSection'
+import AsyncBoundary from '@/components/feedback/AsyncBoundary'
+import PendingSection from '@/components/feedback/PendingSection'
 
 export default function InquiryListPage() {
   const [page, setPage] = useState(0)
@@ -9,10 +11,18 @@ export default function InquiryListPage() {
     page: 0,
     size: 10,
   })
+  const [isPending, startTransition] = useTransition()
 
+  // 검색·페이지 이동 결과를 불러오는 동안 현재 목록을 유지한다
   const handleSearch = (newFilters: InquiryListParams) => {
-    setPage(0)
-    setFilters(newFilters)
+    startTransition(() => {
+      setPage(0)
+      setFilters(newFilters)
+    })
+  }
+
+  const handlePageChange = (nextPage: number) => {
+    startTransition(() => setPage(nextPage))
   }
 
   return (
@@ -24,7 +34,11 @@ export default function InquiryListPage() {
 
       <InquiryFilterForm onSearch={handleSearch} />
 
-      <InquiryListSection page={page} filters={filters} setPage={setPage} />
+      <AsyncBoundary loadingMessage="문의 목록을 불러오는 중입니다..." resetKeys={[page, filters]}>
+        <PendingSection pending={isPending}>
+          <InquiryListSection page={page} filters={filters} setPage={handlePageChange} />
+        </PendingSection>
+      </AsyncBoundary>
     </div>
   )
 }

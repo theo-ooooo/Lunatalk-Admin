@@ -19,10 +19,13 @@ import InquiryListPage from '@/features/inquiries/pages/InquiryListPage'
 import InquiryDetailPage from '@/features/inquiries/pages/InquiryDetailPage'
 import ExhibitionDetailPage from '@/features/exhibitions/pages/ExhibitionDetailPage'
 import ExhibitionEditPage from '@/features/exhibitions/pages/ExhibitionEditPage'
+import RouteErrorState from '@/components/feedback/RouteErrorState'
+import type { RouteHandle } from './handle'
 
 export const router = createBrowserRouter([
   {
     element: <RequireAuth />,
+    errorElement: <RouteErrorState />,
     children: [
       {
         path: '/',
@@ -42,6 +45,7 @@ export const router = createBrowserRouter([
           },
           {
             path: '/products/:id',
+            handle: { loadingMessage: '상품 정보를 불러오는 중입니다...', notFoundMessage: '존재하지 않는 상품입니다.' } satisfies RouteHandle,
             element: <ProductDetailPage />,
           },
           {
@@ -50,6 +54,7 @@ export const router = createBrowserRouter([
           },
           {
             path: '/members/:id',
+            handle: { loadingMessage: '회원 정보를 불러오는 중입니다...', notFoundMessage: '존재하지 않는 회원입니다.' } satisfies RouteHandle,
             element: <MemberDetailPage />,
           },
           {
@@ -58,6 +63,7 @@ export const router = createBrowserRouter([
           },
           {
             path: '/orders/:orderNumber',
+            handle: { loadingMessage: '주문 정보를 불러오는 중입니다...', notFoundMessage: '주문 정보를 찾을 수 없습니다.' } satisfies RouteHandle,
             element: <OrderDetailPage />,
           },
           {
@@ -74,10 +80,12 @@ export const router = createBrowserRouter([
           },
           {
             path: '/exhibitions/:exhibitionId',
+            handle: { loadingMessage: '기획전을 불러오는 중입니다...', notFoundMessage: '기획전을 찾을 수 없습니다.' } satisfies RouteHandle,
             element: <ExhibitionDetailPage />,
           },
           {
             path: '/exhibitions/:exhibitionId/edit',
+            handle: { loadingMessage: '기획전을 불러오는 중입니다...', notFoundMessage: '기획전을 찾을 수 없습니다.' } satisfies RouteHandle,
             element: <ExhibitionEditPage />,
           },
           {
@@ -86,6 +94,7 @@ export const router = createBrowserRouter([
           },
           {
             path: '/inquiries/:id',
+            handle: { loadingMessage: '문의를 불러오는 중입니다...', notFoundMessage: '문의를 찾을 수 없습니다' } satisfies RouteHandle,
             element: <InquiryDetailPage />,
           },
         ],
@@ -98,6 +107,7 @@ export const router = createBrowserRouter([
   },
   {
     element: <RedirectIfAuthenticated />,
+    errorElement: <RouteErrorState />,
     children: [
       {
         path: '/login',
