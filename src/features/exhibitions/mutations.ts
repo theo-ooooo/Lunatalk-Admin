@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
+import { toast } from 'sonner'
 import { createExhibition, deleteExhibition, updateExhibition } from './api'
 import { exhibitionKeys } from './queries'
-import type { CreateExhibitionRequest } from './types'
 import type { ExhibitionFormValues } from './schemas'
 
 export function useCreateExhibition() {
@@ -10,9 +10,11 @@ export function useCreateExhibition() {
   const navigate = useNavigate()
 
   return useMutation({
-    mutationFn: (request: CreateExhibitionRequest) => createExhibition(request),
+    mutationFn: (data: ExhibitionFormValues) => createExhibition({ ...data, description: data.description ?? '' }),
+    // 실패 안내는 전역 mutation 오류 토스트가 맡는다
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: exhibitionKeys.all })
+      toast.success('기획전 등록 완료')
       navigate('/exhibitions')
     },
   })
