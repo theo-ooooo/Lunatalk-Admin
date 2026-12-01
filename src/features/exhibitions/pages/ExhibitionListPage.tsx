@@ -6,6 +6,7 @@ import { useExhibitionsQuery } from '../hooks/query/useExhibitionsQuery'
 import dayjs from 'dayjs'
 import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
 import { exhibitionMutation } from '../hooks/mutation/exhibition'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function ExhibitionListPage() {
   const { exhibitions, isPending } = useExhibitionsQuery()
@@ -28,7 +29,7 @@ export default function ExhibitionListPage() {
       </div>
 
       {isPending ? (
-        <p className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm p-16 text-center text-sm text-muted-foreground">기획전 목록을 불러오는 중입니다...</p>
+        <LoadingState message="기획전 목록을 불러오는 중입니다..." className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm" />
       ) : !exhibitions || exhibitions.length === 0 ? (
         <div className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm p-16">
           <div className="text-center">

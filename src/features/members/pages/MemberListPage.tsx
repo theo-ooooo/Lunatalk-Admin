@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { useMemberList } from '../hooks/useMemberList'
 import MemberTable from '../components/members/MemberTable'
 import Pagination from '@/components/shared/Pagination'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function MemberListPage() {
   const [page, setPage] = useState(0)
   const { data, isLoading, error } = useMemberList(page)
 
   if (isLoading) {
-    return <p className="text-center py-20 text-sm text-muted-foreground">로딩 중...</p>
+    return <LoadingState message="회원 목록을 불러오는 중입니다..." />
   }
 
   if (error || !data) {

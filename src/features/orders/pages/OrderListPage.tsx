@@ -1,3 +1,4 @@
+import LoadingState from '@/components/feedback/LoadingState'
 import { useState, Suspense } from 'react'
 import type { OrderFilterParams } from '../interface'
 import OrderFilterForm from '../components/list/OrderFilterForm'
@@ -25,7 +26,7 @@ export default function OrderListPage() {
 
       <OrderFilterForm onSearch={handleSearch} />
 
-      <Suspense fallback={<div className="text-center text-muted-foreground py-20">로딩 중...</div>}>
+      <Suspense fallback={<LoadingState />}>
         <OrderListContent page={page} filters={filters} setPage={setPage} />
       </Suspense>
     </div>

@@ -18,6 +18,7 @@ import { useExhibitionDetail } from '../hooks/useExhibitionDetail'
 import { updateExhibition } from '../api/exhibitionApi'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { exhibitionKeys } from '@/lib/constants/queryKeys/exhibitions'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function ExhibitionEditPage() {
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
@@ -102,11 +103,7 @@ export default function ExhibitionEditPage() {
   }, [productIds, setValue])
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-lg">로딩 중...</div>
-      </div>
-    )
+    return <LoadingState message="기획전을 불러오는 중입니다..." />
   }
 
   if (error || !exhibition) {

@@ -8,6 +8,7 @@ import dayjs from 'dayjs'
 import { Link } from 'react-router'
 import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
 import { exhibitionMutation } from '../hooks/mutation/exhibition'
+import LoadingState from '@/components/feedback/LoadingState'
 export default function ExhibitionDetailPage() {
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
   const navigate = useNavigate()
@@ -21,11 +22,7 @@ export default function ExhibitionDetailPage() {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-lg">로딩 중...</div>
-      </div>
-    )
+    return <LoadingState message="기획전을 불러오는 중입니다..." />
   }
 
   if (error || !exhibition) {

@@ -4,6 +4,7 @@ import ProductListTable from '../components/ProductListTable'
 import Pagination from '@/components/shared/Pagination'
 import { Button } from '@/components/ui/button'
 import { useNavigate } from 'react-router'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function ProductListPage() {
   const navigate = useNavigate()
@@ -23,7 +24,7 @@ export default function ProductListPage() {
         </Button>
       </div>
       {isPending ? (
-        <p className="p-16 text-center text-sm text-muted-foreground">상품 목록을 불러오는 중입니다...</p>
+        <LoadingState message="상품 목록을 불러오는 중입니다..." />
       ) : (
         <ProductListTable products={data?.content ?? []} />
       )}

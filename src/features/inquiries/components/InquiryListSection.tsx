@@ -2,6 +2,7 @@ import { useInquiriesQuery } from '../hooks/query/useInquiriesQuery'
 import InquiryTable from './InquiryTable'
 import Pagination from '@/components/shared/Pagination'
 import type { InquiryListParams } from '../interface'
+import LoadingState from '@/components/feedback/LoadingState'
 
 interface Props {
   page: number
@@ -16,7 +17,7 @@ export default function InquiryListContent({ page, filters, setPage }: Props) {
   })
 
   if (isLoading) {
-    return <p className="text-center text-muted-foreground py-20">로딩 중...</p>
+    return <LoadingState message="문의 목록을 불러오는 중입니다..." />
   }
 
   return (

@@ -1,15 +1,15 @@
 import { useDashboardQuery } from '../hooks/query/useDashboardQuery'
-import FullPageLoader from '@/components/feedback/FullPageLoader'
 import DashboardHeader from '../components/DashboardHeader'
 import DashboardStatsGrid from '../components/DashboardStatsGrid'
 import OrderTrendChart from '../components/OrderTrendChart'
 import QuickActions from '../components/QuickActions'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function DashboardPage() {
   const { data: dashboard, isLoading } = useDashboardQuery()
 
   if (isLoading) {
-    return <FullPageLoader />
+    return <LoadingState message="대시보드를 불러오는 중입니다..." />
   }
 
   if (!dashboard) {

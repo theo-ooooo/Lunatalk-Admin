@@ -5,6 +5,7 @@ import ProductDetailForm from '../components/ProductDetailForm'
 import ProductImageUploader from '../components/ProductImageUploader'
 import { useQueryClient } from '@tanstack/react-query'
 import { productsKey } from '@/lib/constants/queryKeys/products'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -19,7 +20,7 @@ export default function ProductDetailPage() {
   }
 
   if (isPending) {
-    return <p className="p-6 text-sm text-muted-foreground">상품 정보를 불러오는 중입니다...</p>
+    return <LoadingState message="상품 정보를 불러오는 중입니다..." />
   }
 
   if (isError || !product) {

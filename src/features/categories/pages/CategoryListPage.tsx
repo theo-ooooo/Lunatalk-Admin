@@ -1,12 +1,13 @@
 import { useCategoriesQuery } from '../hooks/query/useCategoriesQuery'
 import CategoryTable from '../components/CategoryTable'
 import CategoryAddButton from '../components/CategoryAddButton'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function CategoryListPage() {
   const { data: categories, isLoading, error } = useCategoriesQuery()
 
   if (isLoading) {
-    return <p className="text-center py-20 text-sm text-muted-foreground">로딩 중...</p>
+    return <LoadingState message="카테고리를 불러오는 중입니다..." />
   }
 
   if (error) {
