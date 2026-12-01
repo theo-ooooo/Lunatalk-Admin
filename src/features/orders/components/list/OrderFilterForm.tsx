@@ -6,7 +6,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { ChevronDown, Filter } from 'lucide-react'
 
-import type { OrderFilterParams } from '../../interface'
+import type { OrderFilterParams } from '../../types'
 
 interface Props {
   onSearch: (filters: OrderFilterParams) => void

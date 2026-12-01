@@ -2,7 +2,7 @@ import { Table, TableHeader, TableHead, TableRow, TableBody, TableCell } from '@
 import { Badge } from '@/components/ui/badge'
 import { useNavigate } from 'react-router'
 import { format } from 'date-fns'
-import type { Order } from '../../interface'
+import type { Order } from '../../types'
 
 export default function OrderTable({ orders }: { orders: Order[] }) {
   const navigate = useNavigate()

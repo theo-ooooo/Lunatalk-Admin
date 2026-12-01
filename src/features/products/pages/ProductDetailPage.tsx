@@ -1,10 +1,9 @@
 import { useParams } from 'react-router'
-import { useProductQuery } from '../hooks/query/useProductQuery'
 import { isAxiosError } from 'axios'
 import ProductDetailForm from '../components/ProductDetailForm'
 import ProductImageUploader from '../components/ProductImageUploader'
-import { useQueryClient } from '@tanstack/react-query'
-import { productsKey } from '@/lib/constants/queryKeys/products'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { productKeys, productQueries } from '../queries'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function ProductDetailPage() {
@@ -12,11 +11,11 @@ export default function ProductDetailPage() {
 
   const productId = Number(id)
 
-  const { product, isPending, isError, error, refetch } = useProductQuery(productId)
+  const { data: product, isPending, isError, error, refetch } = useQuery(productQueries.detail(productId))
   const queryClient = useQueryClient()
 
   const productInvalidateQueries = () => {
-    queryClient.invalidateQueries({ queryKey: productsKey.detail(productId) })
+    queryClient.invalidateQueries({ queryKey: productKeys.detail(productId) })
   }
 
   if (isPending) {

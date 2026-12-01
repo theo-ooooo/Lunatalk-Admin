@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { InquiryListParams } from '../interface'
+import type { InquiryListParams } from '../types'
 import InquiryFilterForm from '../components/InquiryFilterForm'
 import InquiryListSection from '../components/InquiryListSection'
 

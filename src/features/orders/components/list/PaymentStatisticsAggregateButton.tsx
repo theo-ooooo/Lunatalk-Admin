@@ -3,8 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { RefreshCw, Calendar, CheckCircle } from 'lucide-react'
-import { useMutation } from '@tanstack/react-query'
-import { aggregatePaymentStatistics } from '../../api/paymentStatisticsApi'
+import { useAggregatePaymentStatistics } from '../../mutations'
 import { toast } from 'sonner'
 
 export default function PaymentStatisticsAggregateButton() {
@@ -14,22 +13,18 @@ export default function PaymentStatisticsAggregateButton() {
   })
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
 
-  const { mutate, isPending } = useMutation({
-    mutationFn: (selectedDate: string) => aggregatePaymentStatistics(selectedDate),
-    onSuccess: () => {
-      setIsSuccessModalOpen(true)
-    },
-    onError: (error: any) => {
-      toast.error(error?.response?.data?.message || '결제 통계 갱신에 실패했습니다.')
-    },
-  })
+  const { mutate, isPending } = useAggregatePaymentStatistics()
 
   const handleAggregate = () => {
     if (!date) {
       toast.error('날짜를 선택해주세요.')
       return
     }
-    mutate(date)
+    mutate(date, {
+      onSuccess: () => {
+        setIsSuccessModalOpen(true)
+      },
+    })
   }
 
   const formatDate = (dateString: string) => {

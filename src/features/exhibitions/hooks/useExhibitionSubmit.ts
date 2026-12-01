@@ -1,10 +1,10 @@
 import { toast } from 'sonner'
-import type { FormValues } from './schema'
-import { exhibitionMutation } from './mutation/exhibition'
+import type { ExhibitionFormValues } from '../schemas'
+import { useCreateExhibition } from '../mutations'
 
 export const useExhibitionSubmit = () => {
-  const { createMutate } = exhibitionMutation()
-  return async (data: FormValues) => {
+  const { mutate: createMutate } = useCreateExhibition()
+  return async (data: ExhibitionFormValues) => {
     try {
       console.log('✅ 제출 데이터', data)
       createMutate({ ...data, description: data.description ?? '' })

@@ -2,7 +2,7 @@
 
 import { useNavigate } from 'react-router'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import type { Member } from '../../interface/index'
+import type { Member } from '../../types'
 
 export default function MemberTable({ members }: { members: Member[] }) {
   const navigate = useNavigate()

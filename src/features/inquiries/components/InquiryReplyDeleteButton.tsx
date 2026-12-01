@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { useInquiryReplyMutations } from '../hooks/mutation/useInquiryReplyMutations'
+import { useDeleteInquiryReply } from '../mutations'
 
 interface Props {
   inquiryId: number
@@ -9,7 +9,7 @@ interface Props {
 
 export default function InquiryReplyDeleteButton({ inquiryId }: Props) {
   const [open, setOpen] = useState(false)
-  const { deleteMutation } = useInquiryReplyMutations(inquiryId)
+  const deleteMutation = useDeleteInquiryReply(inquiryId)
 
   const handleConfirm = () => {
     deleteMutation.mutate(undefined, {

@@ -1,7 +1,8 @@
-import { useInquiriesQuery } from '../hooks/query/useInquiriesQuery'
+import { useQuery } from '@tanstack/react-query'
+import { inquiryQueries } from '../queries'
 import InquiryTable from './InquiryTable'
 import Pagination from '@/components/shared/Pagination'
-import type { InquiryListParams } from '../interface'
+import type { InquiryListParams } from '../types'
 import LoadingState from '@/components/feedback/LoadingState'
 
 interface Props {
@@ -11,10 +12,12 @@ interface Props {
 }
 
 export default function InquiryListSection({ page, filters, setPage }: Props) {
-  const { data, isLoading } = useInquiriesQuery({
-    ...filters,
-    page,
-  })
+  const { data, isLoading } = useQuery(
+    inquiryQueries.list({
+      ...filters,
+      page,
+    }),
+  )
 
   if (isLoading) {
     return <LoadingState message="문의 목록을 불러오는 중입니다..." />

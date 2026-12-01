@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
-import type { DailyOrderCount } from '../interface'
+import type { DailyOrderCount } from '../types'
 
 interface OrderTrendChartProps {
   dailyOrderCounts: DailyOrderCount[]

@@ -1,13 +1,13 @@
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import productMutation from '../hooks/mutation/product'
+import { useDeleteProduct } from '../mutations'
 
 interface Props {
   productId: number
 }
 
 export default function ProductDeleteButton({ productId }: Props) {
-  const { deleteMutate } = productMutation(productId)
+  const { mutate: deleteMutate } = useDeleteProduct(productId)
 
   return (
     <Dialog>

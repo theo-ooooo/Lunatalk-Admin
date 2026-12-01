@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { useInquiryReplyMutations } from '../hooks/mutation/useInquiryReplyMutations'
-import type { InquiryReply } from '../interface'
+import { useCreateInquiryReply, useUpdateInquiryReply } from '../mutations'
+import type { InquiryReply } from '../types'
 
 interface Props {
   inquiryId: number
@@ -11,7 +11,8 @@ interface Props {
 
 export default function InquiryReplyForm({ inquiryId, existingReply }: Props) {
   const [content, setContent] = useState(existingReply?.content || '')
-  const { createMutation, updateMutation } = useInquiryReplyMutations(inquiryId)
+  const createMutation = useCreateInquiryReply(inquiryId)
+  const updateMutation = useUpdateInquiryReply(inquiryId)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

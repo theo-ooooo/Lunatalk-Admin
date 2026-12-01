@@ -2,15 +2,16 @@ import { Link } from 'react-router'
 import { Table, TableHeader, TableHead, TableRow, TableBody, TableCell } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { useExhibitionsQuery } from '../hooks/query/useExhibitionsQuery'
+import { useQuery } from '@tanstack/react-query'
+import { exhibitionQueries } from '../queries'
 import dayjs from 'dayjs'
 import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
-import { exhibitionMutation } from '../hooks/mutation/exhibition'
+import { useDeleteExhibition } from '../mutations'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function ExhibitionListPage() {
-  const { exhibitions, isPending } = useExhibitionsQuery()
-  const { deleteMutate } = exhibitionMutation()
+  const { data: exhibitions, isPending } = useQuery(exhibitionQueries.list())
+  const { mutate: deleteMutate } = useDeleteExhibition()
 
   const handleDelete = (exhibitionId: number) => {
     deleteMutate(exhibitionId)

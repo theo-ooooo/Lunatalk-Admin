@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { ChevronDown, Filter } from 'lucide-react'
-import type { InquiryListParams } from '../interface'
+import type { InquiryListParams, InquiryStatus, InquiryType } from '../types'
 
 interface Props {
   onSearch: (filters: InquiryListParams) => void
@@ -64,7 +64,7 @@ export default function InquiryFilterForm({ onSearch }: Props) {
 
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">문의 타입</label>
-              <Select value={form.type || undefined} onValueChange={(val) => setForm({ ...form, type: val as any })}>
+              <Select value={form.type || undefined} onValueChange={(val) => setForm({ ...form, type: val as InquiryType })}>
                 <SelectTrigger className="bg-white dark:bg-gray-800 text-sm">
                   <SelectValue placeholder="전체" />
                 </SelectTrigger>
@@ -78,7 +78,7 @@ export default function InquiryFilterForm({ onSearch }: Props) {
 
             <div>
               <label className="block text-xs sm:text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">처리 상태</label>
-              <Select value={form.status || undefined} onValueChange={(val) => setForm({ ...form, status: val as any })}>
+              <Select value={form.status || undefined} onValueChange={(val) => setForm({ ...form, status: val as InquiryStatus })}>
                 <SelectTrigger className="bg-white dark:bg-gray-800 text-sm">
                   <SelectValue placeholder="전체" />
                 </SelectTrigger>

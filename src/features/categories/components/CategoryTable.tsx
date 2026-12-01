@@ -1,6 +1,6 @@
 import { Table, TableHeader, TableHead, TableRow, TableBody, TableCell } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
-import type { Category } from '../interface'
+import type { Category } from '../types'
 import CategoryDeleteButton from './CategoryDeleteButton'
 import CategoryEditButton from './CategoryEditButton'
 

@@ -4,28 +4,29 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { useProductsQuery } from '@/features/products/hooks/query/useProductsQuery'
+import { useQuery } from '@tanstack/react-query'
+import { productQueries } from '@/features/products/queries'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
-import { VISIBILITY } from '@/interface/common'
+import { VISIBILITY } from '@/types/common'
 import { useDateTimeInput } from '../hooks/useDateTimeInput'
 import ExhibitionProductSelector from '../components/ExhibitionProductSelector'
-import { type FormValues, exhibitionSchema } from '../hooks/schema'
+import { type ExhibitionFormValues, exhibitionSchema } from '../schemas'
 import { useExhibitionSubmit } from '../hooks/useExhibitionSubmit'
 import ExhibitionDateTimeInput from '../components/ExhibitionDateTimeInput'
 
 export default function ExhibitionCreatePage() {
   const [visible, setVisible] = useState(true)
   const [productIds, setProductIds] = useState<number[]>([])
-  const { data: products } = useProductsQuery(0, undefined, 1000)
+  const { data: products } = useQuery(productQueries.list({ page: 0, size: 1000 }))
 
   const {
     register,
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<ExhibitionFormValues>({
     resolver: zodResolver(exhibitionSchema),
     defaultValues: {
       visibility: visible ? VISIBILITY.VISIBLE : VISIBILITY.HIDDEN,
@@ -47,7 +48,7 @@ export default function ExhibitionCreatePage() {
 
   useEffect(() => {
     setValue('productIds', productIds, { shouldValidate: true })
-  }, [productIds])
+  }, [productIds, setValue])
 
   return (
     <Card className="max-w-3xl mx-auto mt-10">

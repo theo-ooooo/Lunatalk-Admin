@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge'
 import { Link } from 'react-router'
 import dayjs from 'dayjs'
-import type { Inquiry } from '../interface'
+import type { Inquiry } from '../types'
 import InquiryReplyForm from './InquiryReplyForm'
 import InquiryReplyDeleteButton from './InquiryReplyDeleteButton'
 

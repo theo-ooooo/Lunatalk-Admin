@@ -1,11 +1,12 @@
 import Pagination from '@/components/shared/Pagination'
-import { useOrderList } from '../../hooks/useOrderList'
-import type { OrderFilterParams } from '../../interface'
+import { useQuery } from '@tanstack/react-query'
+import { orderQueries } from '../../queries'
+import type { OrderFilterParams } from '../../types'
 import OrderTable from './OrderTable'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function OrderListSection({ page, filters, setPage }: { page: number; filters: OrderFilterParams; setPage: (p: number) => void }) {
-  const { data, isPending } = useOrderList({ page, ...filters })
+  const { data, isPending } = useQuery(orderQueries.list({ page, ...filters }))
 
   if (isPending) {
     return <LoadingState message="주문 목록을 불러오는 중입니다..." className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm" />

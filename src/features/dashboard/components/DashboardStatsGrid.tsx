@@ -1,6 +1,6 @@
 import { Package, Users, ShoppingCart, Calendar, Tag, TrendingUp } from 'lucide-react'
 import StatCard from './StatCard'
-import type { DashboardResponse } from '../interface'
+import type { DashboardResponse } from '../types'
 
 interface DashboardStatsGridProps {
   dashboard: DashboardResponse

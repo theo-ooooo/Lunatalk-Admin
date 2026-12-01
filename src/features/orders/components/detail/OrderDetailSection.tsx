@@ -3,9 +3,9 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
-import type { OrderDetail, Delivery } from '../../interface'
+import type { OrderDetail, Delivery } from '../../types'
 import { Link } from 'react-router'
-import { useOrderMutations } from '../../hooks/useOrderMutations'
+import { useUpdateDelivery, useUpdateOrderStatus } from '../../mutations'
 import dayjs from 'dayjs'
 import { ORDER_STATUSES, toOrderStatusValue } from '../../constants'
 
@@ -22,10 +22,8 @@ export default function OrderDetailSection({ orderDetail }: Props) {
     setOrderStatus(toOrderStatusValue(orderDetail.status))
   }, [orderDetail.status])
 
-  const {
-    orderMutation: { mutate: orderMutate, isPending: isOrderPending },
-    deliveryMutation: { mutate: deliveryMutate, isPending: isDeliveryPending },
-  } = useOrderMutations(orderDetail.orderNumber)
+  const { mutate: orderMutate, isPending: isOrderPending } = useUpdateOrderStatus(orderDetail.orderNumber)
+  const { mutate: deliveryMutate, isPending: isDeliveryPending } = useUpdateDelivery(orderDetail.orderNumber)
 
   const handleOrderStatusSave = () => {
     // API는 영어 status를 받으므로 그대로 전달

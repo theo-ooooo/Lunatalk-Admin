@@ -1,7 +1,7 @@
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
-import { useLoginForm } from '../hooks/useLogin'
+import { useLoginForm } from '../hooks/useLoginForm'
 import { Lock, User, LogIn } from 'lucide-react'
 
 export default function LoginPage() {

@@ -5,28 +5,26 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { useProductsQuery } from '@/features/products/hooks/query/useProductsQuery'
+import { useQuery } from '@tanstack/react-query'
+import { productQueries } from '@/features/products/queries'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
-import { VISIBILITY } from '@/interface/common'
+import { VISIBILITY } from '@/types/common'
 import { useDateTimeInput } from '../hooks/useDateTimeInput'
 import ExhibitionProductSelector from '../components/ExhibitionProductSelector'
-import { type FormValues, exhibitionSchema } from '../hooks/schema'
+import { type ExhibitionFormValues, exhibitionSchema } from '../schemas'
 import ExhibitionDateTimeInput from '../components/ExhibitionDateTimeInput'
-import { useExhibitionDetail } from '../hooks/useExhibitionDetail'
-import { updateExhibition } from '../api/exhibitionApi'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { exhibitionKeys } from '@/lib/constants/queryKeys/exhibitions'
+import { exhibitionQueries } from '../queries'
+import { useUpdateExhibition } from '../mutations'
 import LoadingState from '@/components/feedback/LoadingState'
 
 export default function ExhibitionEditPage() {
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
 
-  const { data: exhibition, isLoading, error } = useExhibitionDetail(Number(exhibitionId))
-  const { data: products } = useProductsQuery(0, undefined, 1000)
+  const { data: exhibition, isLoading, error } = useQuery(exhibitionQueries.detail(Number(exhibitionId)))
+  const { data: products } = useQuery(productQueries.list({ page: 0, size: 1000 }))
 
   const [visible, setVisible] = useState(true)
   const [productIds, setProductIds] = useState<number[]>([])
@@ -36,7 +34,7 @@ export default function ExhibitionEditPage() {
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<ExhibitionFormValues>({
     resolver: zodResolver(exhibitionSchema),
     defaultValues: {
       visibility: visible ? VISIBILITY.VISIBLE : VISIBILITY.HIDDEN,
@@ -46,18 +44,7 @@ export default function ExhibitionEditPage() {
   const { date: startDate, time: startTime, setDate: setStartDate, setTime: setStartTime } = useDateTimeInput('startAt', setValue)
   const { date: endDate, time: endTime, setDate: setEndDate, setTime: setEndTime } = useDateTimeInput('endAt', setValue)
 
-  const updateMutation = useMutation({
-    mutationFn: (data: FormValues) =>
-      updateExhibition(Number(exhibitionId), {
-        ...data,
-        description: data.description || '',
-      }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: exhibitionKeys.all })
-      queryClient.invalidateQueries({ queryKey: exhibitionKeys.detail(Number(exhibitionId)) })
-      navigate(`/exhibitions/${exhibitionId}`)
-    },
-  })
+  const updateMutation = useUpdateExhibition(Number(exhibitionId))
 
   // 전시회 데이터로 폼 초기화
   useEffect(() => {
@@ -93,7 +80,7 @@ export default function ExhibitionEditPage() {
     setValue('visibility', visible ? VISIBILITY.VISIBLE : VISIBILITY.HIDDEN)
   }, [visible, setValue])
 
-  const onSubmit = (data: FormValues) => {
+  const onSubmit = (data: ExhibitionFormValues) => {
     updateMutation.mutate(data)
   }
 

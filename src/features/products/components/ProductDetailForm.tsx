@@ -3,8 +3,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select'
-import type { FormValues, Product } from '../interface'
-import productMutation from '../hooks/mutation/product'
+import type { Product, ProductFormValues } from '../types'
+import { useUpdateProduct } from '../mutations'
 import ProductDeleteButton from './ProductDeleteButton'
 import CategorySelect from './CategorySelect'
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export default function ProductDetailForm({ product }: Props) {
-  const methods = useForm<FormValues>({
+  const methods = useForm<ProductFormValues>({
     defaultValues: {
       name: product.name,
       price: product.price,
@@ -31,9 +31,9 @@ export default function ProductDetailForm({ product }: Props) {
     name: 'colors',
   })
 
-  const { updateMutate } = productMutation(product.productId)
+  const { mutate: updateMutate } = useUpdateProduct(product.productId)
 
-  const onSubmit = (data: FormValues) => {
+  const onSubmit = (data: ProductFormValues) => {
     updateMutate(data)
   }
 

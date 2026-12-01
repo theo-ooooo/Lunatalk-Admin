@@ -1,4 +1,4 @@
-import { reissue } from '@/features/auth/api/authApi'
+import { reissue } from '@/features/auth/api'
 import axios from 'axios'
 
 export const instance = axios.create({
@@ -14,9 +14,14 @@ instance.interceptors.request.use((config) => {
 })
 
 let isRefreshing = false
-let failedQueue: any[] = []
+interface QueuedRequest {
+  resolve: (token: string | null) => void
+  reject: (error: unknown) => void
+}
 
-const processQueue = (error: any, token: string | null = null) => {
+let failedQueue: QueuedRequest[] = []
+
+const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue.forEach((prom) => {
     if (error) {
       prom.reject(error)
@@ -44,11 +49,11 @@ instance.interceptors.response.use(
         // 다른 요청에서 refresh 중이면 대기
         return new Promise(function (resolve, reject) {
           failedQueue.push({
-            resolve: (token: string) => {
+            resolve: (token) => {
               originalRequest.headers.Authorization = 'Bearer ' + token
               resolve(instance(originalRequest))
             },
-            reject: (err: any) => {
+            reject: (err) => {
               reject(err)
             },
           })

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { OrderFilterParams } from '../interface'
+import type { OrderFilterParams } from '../types'
 import OrderFilterForm from '../components/list/OrderFilterForm'
 import OrderListSection from '../components/list/OrderListSection'
 import PaymentStatisticsAggregateButton from '../components/list/PaymentStatisticsAggregateButton'
