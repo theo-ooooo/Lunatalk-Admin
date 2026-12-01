@@ -36,11 +36,6 @@ export default function OrderTrendChart({ dailyOrderCounts }: OrderTrendChartPro
     }
   })
 
-  // 디버깅용 콘솔 로그 (개발 환경에서만)
-  if (import.meta.env.DEV) {
-    console.log('OrderTrendChart data:', { dailyOrderCounts, chartData })
-  }
-
   const values = chartData.map((d) => d.주문수)
   const maxValue = values.length > 0 ? Math.max(...values, 1) : 10
   const yAxisMax = maxValue > 0 ? Math.ceil(maxValue * 1.2) : 10

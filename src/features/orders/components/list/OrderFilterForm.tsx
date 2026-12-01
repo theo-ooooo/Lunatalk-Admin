@@ -12,22 +12,17 @@ interface Props {
   onSearch: (filters: OrderFilterParams) => void
 }
 
+const EMPTY_FORM: OrderFilterParams = {
+  orderNumber: '',
+  status: '',
+  email: '',
+  phone: '',
+  username: '',
+}
+
 export default function OrderFilterForm({ onSearch }: Props) {
   const [isOpen, setIsOpen] = useState(false)
-  const [form, setForm] = useState<OrderFilterParams>({
-    orderNumber: '',
-    status: '',
-    email: '',
-    phone: '',
-    username: '',
-    // fromDate: '',
-    // toDate: '',
-  })
-
-  // const [dateRange, setDateRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
-  //   from: undefined,
-  //   to: undefined,
-  // })
+  const [form, setForm] = useState<OrderFilterParams>(EMPTY_FORM)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -39,27 +34,9 @@ export default function OrderFilterForm({ onSearch }: Props) {
   }
 
   const handleReset = () => {
-    setForm({
-      orderNumber: '',
-      status: '',
-      email: '',
-      phone: '',
-      username: '',
-      // fromDate: '',
-      // toDate: '',
-    })
-    // setDateRange({ from: undefined, to: undefined })
+    setForm(EMPTY_FORM)
     onSearch({})
   }
-
-  // const handleDateRangeChange = (range: { from?: Date; to?: Date }) => {
-  //   setDateRange(range)
-  //   setForm({
-  //     ...form,
-  //     fromDate: range.from ? format(range.from, 'yyyy-MM-dd') : '',
-  //     toDate: range.to ? format(range.to, 'yyyy-MM-dd') : '',
-  //   })
-  // }
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm mb-4 sm:mb-6">

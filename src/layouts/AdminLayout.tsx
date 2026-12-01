@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import Sidebar from '@/components/shared/Sidebar'
-import Header from '@/components/shared/Header'
+import Sidebar from './Sidebar'
+import Header from './Header'
 import { Outlet, useLocation, useMatches } from 'react-router'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 import type { RouteHandle } from '@/router/handle'

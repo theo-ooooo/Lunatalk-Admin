@@ -1,5 +1,6 @@
 import { useParams } from 'react-router'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import PageHeader from '@/components/shared/PageHeader'
 import { orderQueries } from '../queries'
 import OrderDetailSection from '../components/detail/OrderDetailSection'
 
@@ -9,5 +10,10 @@ export default function OrderDetailPage() {
 
   const { data } = useSuspenseQuery(orderQueries.detail(orderNumber))
 
-  return <OrderDetailSection orderDetail={data} />
+  return (
+    <div className="space-y-4 sm:space-y-6">
+      <PageHeader title="주문 상세" description={`주문번호 ${data.orderNumber}`} backTo="/orders" />
+      <OrderDetailSection orderDetail={data} />
+    </div>
+  )
 }
