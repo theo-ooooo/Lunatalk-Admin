@@ -1,22 +1,27 @@
 import { Link } from 'react-router'
+import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 import PageHeader from '@/components/shared/PageHeader'
+import TableSkeleton from '@/components/shared/TableSkeleton'
 import ExhibitionListSection from '../components/ExhibitionListSection'
 
 export default function ExhibitionListPage() {
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-5">
       <PageHeader
-        title="기획전 목록"
-        description="등록된 기획전을 확인하고 관리할 수 있습니다."
+        title="기획전 관리"
+        description="기획전의 기간·노출·전시 상품을 관리합니다."
         actions={
-          <Button asChild size="lg" className="w-full sm:w-auto">
-            <Link to="/exhibitions/create">+ 기획전 추가</Link>
+          <Button asChild>
+            <Link to="/exhibitions/create">
+              <Plus />
+              기획전 등록
+            </Link>
           </Button>
         }
       />
-      <AsyncBoundary loadingMessage="기획전 목록을 불러오는 중입니다..." className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm">
+      <AsyncBoundary pendingFallback={<TableSkeleton rows={4} columns={5} message="기획전 목록을 불러오는 중입니다..." />} className="rounded-xl border bg-card">
         <ExhibitionListSection />
       </AsyncBoundary>
     </div>

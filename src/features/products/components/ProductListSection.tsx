@@ -9,7 +9,7 @@ export default function ProductListSection({ page, onPageChange }: { page: numbe
   return (
     <>
       <ProductListTable products={data.content} />
-      <Pagination currentPage={page} totalPages={data.totalPages} onPageChange={onPageChange} />
+      <Pagination currentPage={page} totalPages={data.totalPages} totalElements={data.totalElements} onPageChange={onPageChange} />
     </>
   )
 }

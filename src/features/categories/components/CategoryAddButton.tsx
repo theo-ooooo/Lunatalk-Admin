@@ -23,8 +23,8 @@ export default function CategoryAddButton() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="flex items-center gap-1">
-          <Plus className="w-4 h-4" /> 카테고리 추가
+        <Button>
+          <Plus /> 카테고리 추가
         </Button>
       </DialogTrigger>
       <DialogContent>

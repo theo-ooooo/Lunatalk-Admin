@@ -1,6 +1,9 @@
 import { useParams } from 'react-router'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import dayjs from 'dayjs'
 import PageHeader from '@/components/shared/PageHeader'
+import StatusBadge from '@/components/shared/StatusBadge'
+import { ORDER_STATUS_BADGE, toOrderStatusValue } from '../constants'
 import { orderQueries } from '../queries'
 import OrderDetailSection from '../components/detail/OrderDetailSection'
 
@@ -11,8 +14,14 @@ export default function OrderDetailPage() {
   const { data } = useSuspenseQuery(orderQueries.detail(orderNumber))
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <PageHeader title="주문 상세" description={`주문번호 ${data.orderNumber}`} backTo="/orders" />
+    <div className="space-y-5">
+      <PageHeader
+        title={<span className="font-mono tracking-tight">{data.orderNumber}</span>}
+        description={`${data.member.nickname || data.member.username} · ${dayjs(data.createdAt).format('YYYY-MM-DD HH:mm')} 주문`}
+        meta={<StatusBadge value={toOrderStatusValue(data.status) || data.status} map={ORDER_STATUS_BADGE} />}
+        backTo="/orders"
+        backLabel="주문 목록"
+      />
       <OrderDetailSection orderDetail={data} />
     </div>
   )

@@ -20,7 +20,7 @@ export default function ExhibitionEditPage() {
   const detailPath = `/exhibitions/${id}`
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
+    <div className="mx-auto max-w-3xl space-y-5">
       <PageHeader title="기획전 수정" description={exhibition.title} backTo={detailPath} backLabel="기획전 상세로" />
       {/* 조회가 끝난 뒤 렌더링되므로 첫 렌더부터 기획전 값으로 폼을 초기화한다 */}
       <ExhibitionForm

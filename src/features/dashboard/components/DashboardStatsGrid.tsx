@@ -1,22 +1,40 @@
-import { Package, Users, ShoppingCart, Calendar, Tag, TrendingUp } from 'lucide-react'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { Package, Users, ShoppingCart, CalendarRange, Tag, Wallet } from 'lucide-react'
+import { Skeleton } from '@/components/ui/skeleton'
+import { dashboardQueries } from '../queries'
+import { formatCurrency, formatNumber } from '../format'
 import StatCard from './StatCard'
-import type { DashboardResponse } from '../types'
 
-interface DashboardStatsGridProps {
-  dashboard: DashboardResponse
-  formatNumber: (num: number) => string
-  formatCurrency: (num: number) => string
+const GRID = 'grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6'
+
+export default function DashboardStatsGrid() {
+  const { data: dashboard } = useSuspenseQuery(dashboardQueries.summary())
+
+  return (
+    <div className={GRID}>
+      <StatCard label="오늘 매출" value={formatCurrency(dashboard.todaySales)} icon={Wallet} highlight />
+      <StatCard label="오늘 주문" value={`${formatNumber(dashboard.todayOrderCount)}건`} icon={ShoppingCart} to="/orders" />
+      <StatCard label="등록 상품" value={formatNumber(dashboard.productCount)} icon={Package} to="/products" />
+      <StatCard label="회원" value={formatNumber(dashboard.memberCount)} icon={Users} to="/members" />
+      <StatCard label="진행 중 기획전" value={formatNumber(dashboard.activeExhibitionCount)} icon={CalendarRange} to="/exhibitions" />
+      <StatCard label="카테고리" value={formatNumber(dashboard.categoryCount)} icon={Tag} to="/categories" />
+    </div>
+  )
 }
 
-export default function DashboardStatsGrid({ dashboard, formatNumber, formatCurrency }: DashboardStatsGridProps) {
+export function DashboardStatsSkeleton() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-      <StatCard title="상품 관리" value={formatNumber(dashboard.productCount)} description="등록된 상품 수" icon={Package} />
-      <StatCard title="회원 관리" value={formatNumber(dashboard.memberCount)} description="등록된 회원 수" icon={Users} />
-      <StatCard title="주문 관리" value={formatNumber(dashboard.todayOrderCount)} description="오늘 주문 수" icon={ShoppingCart} />
-      <StatCard title="기획전 관리" value={formatNumber(dashboard.activeExhibitionCount)} description="진행중인 기획전" icon={Calendar} />
-      <StatCard title="카테고리 관리" value={formatNumber(dashboard.categoryCount)} description="등록된 카테고리" icon={Tag} />
-      <StatCard title="매출 통계" value={formatCurrency(dashboard.todaySales)} description="오늘 매출" icon={TrendingUp} />
+    <div role="status" aria-live="polite" className={GRID}>
+      <span className="sr-only">대시보드 통계를 불러오는 중입니다...</span>
+      {Array.from({ length: 6 }).map((_, i) => (
+        <div key={i} className="rounded-xl border bg-card p-4 shadow-xs">
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-3.5 w-16" />
+            <Skeleton className="size-7" />
+          </div>
+          <Skeleton className="mt-3 h-7 w-20" />
+        </div>
+      ))}
     </div>
   )
 }

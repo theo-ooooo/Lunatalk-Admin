@@ -1,8 +1,5 @@
 import { Link } from 'react-router'
 import { PackageOpen } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import EmptyState from '@/components/shared/EmptyState'
 import SectionCard from '@/components/shared/SectionCard'
 import { toImageUrl } from '@/constants/image'
@@ -13,33 +10,34 @@ export default function ExhibitionProductGrid({ products }: { products: Exhibiti
   const sortedProducts = [...products].sort((a, b) => a.sortOrder - b.sortOrder)
 
   return (
-    <SectionCard title={`전시 상품 (${products.length}개)`}>
+    <SectionCard title="전시 상품" description={`${products.length}개 상품 · 노출 순서대로`}>
       {sortedProducts.length === 0 ? (
         <EmptyState variant="plain" icon={PackageOpen} title="전시 상품이 없습니다." />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {sortedProducts.map(({ product, sortOrder }) => (
-            <Card key={product.productId} className="overflow-hidden">
-              <div className="aspect-square bg-muted">
-                {product.images && product.images.length > 0 ? (
-                  <img src={toImageUrl(product.images[0].imagePath)} alt={product.name} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground">이미지 없음</div>
-                )}
-              </div>
-              <CardContent className="p-4">
-                <h3 className="font-medium truncate">{product.name}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{product.price.toLocaleString()}원</p>
-                <div className="flex items-center justify-between mt-2">
-                  <Badge variant="outline">순서: {sortOrder}</Badge>
-                  <Button asChild size="sm" variant="outline">
-                    <Link to={`/products/${product.productId}`}>상세보기</Link>
-                  </Button>
+            <li key={product.productId}>
+              <Link
+                to={`/products/${product.productId}`}
+                aria-label={`${product.name} 상품 상세 보기`}
+                className="group block overflow-hidden rounded-lg border bg-card transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="relative aspect-square bg-muted">
+                  {product.images && product.images.length > 0 ? (
+                    <img src={toImageUrl(product.images[0].imagePath)} alt="" loading="lazy" className="size-full object-cover" />
+                  ) : (
+                    <div className="flex size-full items-center justify-center text-xs text-muted-foreground">이미지 없음</div>
+                  )}
+                  <span className="absolute top-2 left-2 rounded-full bg-background/90 px-1.5 py-0.5 text-[11px] font-medium tabular-nums shadow-sm backdrop-blur">#{sortOrder}</span>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="p-3">
+                  <p className="truncate text-sm font-medium group-hover:underline group-hover:underline-offset-4">{product.name}</p>
+                  <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">{product.price.toLocaleString()}원</p>
+                </div>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </SectionCard>
   )

@@ -6,8 +6,8 @@ export default function RouteErrorState() {
   const error = useRouteError()
 
   if (isRouteErrorResponse(error) && error.status === 404) {
-    return <ErrorState error={error} message="페이지를 찾을 수 없습니다." />
+    return <ErrorState error={error} message="페이지를 찾을 수 없습니다." className="min-h-svh" />
   }
 
-  return <ErrorState error={error} message="문제가 발생했습니다." onRetry={() => window.location.reload()} />
+  return <ErrorState error={error} message="문제가 발생했습니다." onRetry={() => window.location.reload()} className="min-h-svh" />
 }

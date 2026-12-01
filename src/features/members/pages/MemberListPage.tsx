@@ -2,6 +2,7 @@ import { useState, useTransition } from 'react'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 import PendingSection from '@/components/feedback/PendingSection'
 import PageHeader from '@/components/shared/PageHeader'
+import TableSkeleton from '@/components/shared/TableSkeleton'
 import MemberListSection from '../components/members/MemberListSection'
 
 export default function MemberListPage() {
@@ -14,10 +15,10 @@ export default function MemberListPage() {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <PageHeader title="회원 목록" description="가입된 회원을 확인하고 관리할 수 있습니다." />
-      <AsyncBoundary loadingMessage="회원 목록을 불러오는 중입니다..." resetKeys={[page]}>
-        <PendingSection pending={isPending} className="space-y-4 sm:space-y-6">
+    <div className="space-y-5">
+      <PageHeader title="회원 관리" description="가입한 회원을 확인합니다." />
+      <AsyncBoundary pendingFallback={<TableSkeleton columns={6} message="회원 목록을 불러오는 중입니다..." />} resetKeys={[page]} className="rounded-xl border bg-card">
+        <PendingSection pending={isPending}>
           <MemberListSection page={page} onPageChange={handlePageChange} />
         </PendingSection>
       </AsyncBoundary>

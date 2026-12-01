@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { RefreshCw, Calendar, CheckCircle } from 'lucide-react'
+import { RefreshCw, CheckCircle } from 'lucide-react'
 import { useAggregatePaymentStatistics } from '../../mutations'
 import { toast } from 'sonner'
 
@@ -38,15 +38,11 @@ export default function PaymentStatisticsAggregateButton() {
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-        <div className="flex items-center gap-2">
-          <Calendar className="h-4 w-4 text-muted-foreground hidden sm:block" />
-          <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full sm:w-40 text-sm" />
-        </div>
-        <Button onClick={handleAggregate} disabled={isPending} variant="outline" className="w-full sm:w-auto text-sm">
-          <RefreshCw className={`h-4 w-4 sm:mr-2 ${isPending ? 'animate-spin' : ''}`} />
-          <span className="hidden sm:inline">결제 통계 갱신</span>
-          <span className="sm:hidden">갱신</span>
+      <div className="flex w-full items-center gap-2 sm:w-auto">
+        <Input type="date" aria-label="결제 통계 집계 날짜" value={date} onChange={(e) => setDate(e.target.value)} className="flex-1 tabular-nums sm:w-40 sm:flex-none" />
+        <Button onClick={handleAggregate} disabled={isPending} variant="outline">
+          <RefreshCw className={isPending ? 'animate-spin' : undefined} />
+          결제 통계 갱신
         </Button>
       </div>
 
@@ -54,8 +50,8 @@ export default function PaymentStatisticsAggregateButton() {
         <DialogContent>
           <DialogHeader>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100">
-                <CheckCircle className="h-6 w-6 text-green-600" />
+              <div className="flex size-10 items-center justify-center rounded-full bg-emerald-500/10">
+                <CheckCircle className="size-5 text-emerald-600 dark:text-emerald-400" />
               </div>
               <DialogTitle>결제 통계 갱신 완료</DialogTitle>
             </div>

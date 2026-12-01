@@ -19,9 +19,9 @@ export default function InquiryListSection({ page, filters, setPage }: Props) {
   )
 
   return (
-    <div className="space-y-4">
+    <div>
       <InquiryTable inquiries={data.content} />
-      <Pagination currentPage={page} totalPages={data.totalPages} onPageChange={setPage} />
+      <Pagination currentPage={page} totalPages={data.totalPages} totalElements={data.totalElements} onPageChange={setPage} />
     </div>
   )
 }

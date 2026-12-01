@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
+import { ImageUp } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { getPresignedUrl, uploadCompleteImage, uploadToPresignedUrl, deleteImage } from '../api'
 import type { ProductImage } from '../types'
@@ -86,31 +87,35 @@ export default function ProductImageUploader({ productId, imageType, label, init
   }
 
   return (
-    <div className="space-y-3">
-      <label className="block text-base font-semibold">{label}</label>
-
+    <div className="space-y-4">
       <div
-        className={`border-2 border-dashed rounded-md p-6 text-center transition-all ${uploading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-gray-50 cursor-pointer'}`}
+        className={`flex flex-col items-center gap-3 rounded-lg border border-dashed bg-muted/30 px-4 py-6 text-center transition-colors ${uploading ? 'cursor-not-allowed opacity-50' : 'hover:bg-muted/60'}`}
         onDrop={handleDrop}
         onDragOver={handleDragOver}
       >
-        <p className="text-sm text-muted-foreground mb-2">드래그하여 업로드하거나 파일을 선택하세요.</p>
-
-        <Input type="file" accept="image/*" multiple={multiple} onChange={handleChange} ref={inputRef} disabled={uploading} />
+        <div className="flex size-9 items-center justify-center rounded-md border bg-card text-muted-foreground shadow-xs" aria-hidden>
+          <ImageUp className="size-4" />
+        </div>
+        <p className="text-sm text-muted-foreground">이미지를 끌어다 놓거나 파일을 선택하세요.</p>
+        <Input type="file" accept="image/*" aria-label={label} multiple={multiple} onChange={handleChange} ref={inputRef} disabled={uploading} className="max-w-xs bg-card" />
       </div>
 
       {previews.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-5">
           {previews.map((img) => (
-            <div key={img.imageKey} className="relative">
-              <img src={toImageUrl(img.imageUrl)} alt="미리보기" className="w-full aspect-square object-cover rounded-md border" />
+            <div key={img.imageKey} className="group relative">
+              <img src={toImageUrl(img.imageUrl)} alt="" loading="lazy" className="aspect-square w-full rounded-md border object-cover" />
               <ProductImageDeleteButton onConfirm={() => handleDelete(img.imageKey)} />
             </div>
           ))}
         </div>
       )}
 
-      {uploading && <p className="text-sm text-blue-500">업로드 중입니다...</p>}
+      {uploading && (
+        <p role="status" className="text-sm text-muted-foreground">
+          업로드 중입니다...
+        </p>
+      )}
     </div>
   )
 }
