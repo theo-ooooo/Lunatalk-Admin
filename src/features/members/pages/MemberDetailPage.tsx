@@ -1,5 +1,6 @@
 import { useParams } from 'react-router'
 import { usePrefetchQuery } from '@tanstack/react-query'
+import PageHeader from '@/components/shared/PageHeader'
 import MemberOrderListSection from '../components/orders/MemberOrderListSection'
 import MemberDetailSection from '../components/members/MemberDetailSection'
 import { memberQueries } from '../queries'
@@ -13,7 +14,8 @@ export default function MemberDetailPage() {
   usePrefetchQuery(memberQueries.orders(memberId, 0))
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12">
+    <div className="space-y-4 sm:space-y-6">
+      <PageHeader title="회원 상세" backTo="/members" />
       <MemberDetailSection memberId={memberId} />
       <MemberOrderListSection memberId={memberId} />
     </div>

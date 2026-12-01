@@ -1,10 +1,8 @@
 import { useState, useTransition } from 'react'
-import { useSuspenseQuery } from '@tanstack/react-query'
-import { memberQueries } from '../queries'
-import MemberTable from '../components/members/MemberTable'
-import Pagination from '@/components/shared/Pagination'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 import PendingSection from '@/components/feedback/PendingSection'
+import PageHeader from '@/components/shared/PageHeader'
+import MemberListSection from '../components/members/MemberListSection'
 
 export default function MemberListPage() {
   const [page, setPage] = useState(0)
@@ -17,28 +15,12 @@ export default function MemberListPage() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <div className="space-y-1">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight">회원 목록</h2>
-        <p className="text-xs sm:text-sm text-muted-foreground">가입된 회원을 확인하고 관리할 수 있습니다.</p>
-      </div>
-
+      <PageHeader title="회원 목록" description="가입된 회원을 확인하고 관리할 수 있습니다." />
       <AsyncBoundary loadingMessage="회원 목록을 불러오는 중입니다..." resetKeys={[page]}>
         <PendingSection pending={isPending} className="space-y-4 sm:space-y-6">
           <MemberListSection page={page} onPageChange={handlePageChange} />
         </PendingSection>
       </AsyncBoundary>
     </div>
-  )
-}
-
-function MemberListSection({ page, onPageChange }: { page: number; onPageChange: (page: number) => void }) {
-  const { data } = useSuspenseQuery(memberQueries.list(page))
-
-  return (
-    <>
-      <MemberTable members={data.content} />
-
-      <Pagination currentPage={data.number} totalPages={data.totalPages} onPageChange={onPageChange} />
-    </>
   )
 }
