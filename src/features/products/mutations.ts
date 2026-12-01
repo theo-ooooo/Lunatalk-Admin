@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
+import { toast } from 'sonner'
 import { createProduct, deleteProduct, updateProduct } from './api'
 import { productKeys } from './queries'
 import type { ProductCreateAndUpdateRequest, ProductFormValues } from './types'
@@ -25,6 +26,8 @@ export function useCreateProduct() {
 }
 
 export function useUpdateProduct(productId?: number) {
+  const queryClient = useQueryClient()
+
   return useMutation<void, Error, ProductFormValues>({
     mutationFn: async (data: ProductFormValues) => {
       if (!productId) return
@@ -34,6 +37,10 @@ export function useUpdateProduct(productId?: number) {
         colors: data.colors.map((c) => c.value),
       }
       return updateProduct({ ...updatedData, productId })
+    },
+    onSuccess: () => {
+      toast.success('상품이 수정되었습니다.')
+      queryClient.invalidateQueries({ queryKey: productKeys.all })
     },
   })
 }
