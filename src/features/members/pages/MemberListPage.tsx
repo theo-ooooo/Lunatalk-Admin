@@ -36,9 +36,7 @@ function MemberListSection({ page, onPageChange }: { page: number; onPageChange:
 
   return (
     <>
-      <div className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm overflow-hidden">
-        <MemberTable members={data.content} />
-      </div>
+      <MemberTable members={data.content} />
 
       <Pagination currentPage={data.number} totalPages={data.totalPages} onPageChange={onPageChange} />
     </>

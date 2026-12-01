@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { ChevronDown, Filter } from 'lucide-react'
+import { INQUIRY_STATUS_OPTIONS, INQUIRY_TYPE_OPTIONS } from '../constants'
 import type { InquiryListParams, InquiryStatus, InquiryType } from '../types'
 
 interface Props {
@@ -69,9 +70,11 @@ export default function InquiryFilterForm({ onSearch }: Props) {
                   <SelectValue placeholder="전체" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="PRODUCT">상품 문의</SelectItem>
-                  <SelectItem value="ORDER">주문 문의</SelectItem>
-                  <SelectItem value="GENERAL">일반 문의</SelectItem>
+                  {INQUIRY_TYPE_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -83,9 +86,11 @@ export default function InquiryFilterForm({ onSearch }: Props) {
                   <SelectValue placeholder="전체" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="PENDING">대기중</SelectItem>
-                  <SelectItem value="ANSWERED">답변완료</SelectItem>
-                  <SelectItem value="CLOSED">종료</SelectItem>
+                  {INQUIRY_STATUS_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
