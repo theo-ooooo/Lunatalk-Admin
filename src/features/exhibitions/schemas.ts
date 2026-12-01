@@ -1,5 +1,6 @@
 import * as z from 'zod'
 import { VISIBILITY } from '@/types/common'
+import type { Exhibition } from './types'
 
 export const exhibitionSchema = z
   .object({
@@ -21,3 +22,15 @@ export const exhibitionSchema = z
   })
 
 export type ExhibitionFormValues = z.infer<typeof exhibitionSchema>
+
+// 조회한 기획전을 수정 폼 초기값으로 바꾼다
+export function toExhibitionFormValues(exhibition: Exhibition): ExhibitionFormValues {
+  return {
+    title: exhibition.title,
+    description: exhibition.description,
+    visibility: exhibition.visibility === VISIBILITY.VISIBLE ? VISIBILITY.VISIBLE : VISIBILITY.HIDDEN,
+    productIds: exhibition.products.map((p) => p.product.productId),
+    startAt: new Date(exhibition.startAt),
+    endAt: new Date(exhibition.endAt),
+  }
+}

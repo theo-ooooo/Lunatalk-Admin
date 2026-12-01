@@ -4,6 +4,7 @@ import InquiryFilterForm from '../components/InquiryFilterForm'
 import InquiryListSection from '../components/InquiryListSection'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 import PendingSection from '@/components/feedback/PendingSection'
+import PageHeader from '@/components/shared/PageHeader'
 
 export default function InquiryListPage() {
   const [page, setPage] = useState(0)
@@ -27,10 +28,7 @@ export default function InquiryListPage() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <div className="space-y-1">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight">문의 관리</h2>
-        <p className="text-xs sm:text-sm text-muted-foreground">전체 문의를 검색하고 답변할 수 있습니다.</p>
-      </div>
+      <PageHeader title="문의 관리" description="전체 문의를 검색하고 답변할 수 있습니다." />
 
       <InquiryFilterForm onSearch={handleSearch} />
 

@@ -1,8 +1,6 @@
-import { useState } from 'react'
-import { AlertDialog, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogCancel, AlertDialogAction } from '@/components/ui/alert-dialog'
-import { Button } from '@/components/ui/button'
 import { Trash2 } from 'lucide-react'
-
+import { Button } from '@/components/ui/button'
+import ConfirmDialog from '@/components/shared/ConfirmDialog'
 import { useDeleteCategory } from '../mutations'
 
 interface Props {
@@ -11,29 +9,18 @@ interface Props {
 }
 
 export default function CategoryDeleteButton({ categoryId, categoryName }: Props) {
-  const [open, setOpen] = useState(false)
-
-  const { mutate, isPending } = useDeleteCategory()
+  const { mutateAsync, isPending } = useDeleteCategory()
 
   return (
-    <>
-      <Button variant="destructive" size="sm" onClick={() => setOpen(true)} className="flex items-center gap-1">
-        <Trash2 className="w-4 h-4" /> 삭제
-      </Button>
-
-      <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>‘{categoryName}’ 카테고리를 삭제할까요?</AlertDialogTitle>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isPending}>취소</AlertDialogCancel>
-            <AlertDialogAction onClick={() => mutate(categoryId)} disabled={isPending}>
-              삭제
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
+    <ConfirmDialog
+      trigger={
+        <Button variant="destructive" size="sm" className="flex items-center gap-1">
+          <Trash2 className="w-4 h-4" /> 삭제
+        </Button>
+      }
+      title={`‘${categoryName}’ 카테고리를 삭제할까요?`}
+      isPending={isPending}
+      onConfirm={() => mutateAsync(categoryId)}
+    />
   )
 }

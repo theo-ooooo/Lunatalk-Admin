@@ -1,4 +1,5 @@
-import { Badge } from '@/components/ui/badge'
+import StatusBadge from '@/components/shared/StatusBadge'
+import { INQUIRY_STATUS_BADGE, INQUIRY_TYPE_BADGE } from '../constants'
 import { Link } from 'react-router'
 import dayjs from 'dayjs'
 import type { Inquiry } from '../types'
@@ -10,45 +11,6 @@ interface Props {
 }
 
 export default function InquiryDetailSection({ inquiry }: Props) {
-  const getTypeLabel = (type: string) => {
-    switch (type) {
-      case 'PRODUCT':
-        return '상품 문의'
-      case 'ORDER':
-        return '주문 문의'
-      case 'GENERAL':
-        return '일반 문의'
-      default:
-        return type
-    }
-  }
-
-  const getStatusLabel = (status: string) => {
-    switch (status) {
-      case 'PENDING':
-        return '대기중'
-      case 'ANSWERED':
-        return '답변완료'
-      case 'CLOSED':
-        return '종료'
-      default:
-        return status
-    }
-  }
-
-  const getStatusVariant = (status: string): 'default' | 'secondary' | 'destructive' | 'outline' => {
-    switch (status) {
-      case 'ANSWERED':
-        return 'default'
-      case 'PENDING':
-        return 'secondary'
-      case 'CLOSED':
-        return 'outline'
-      default:
-        return 'outline'
-    }
-  }
-
   return (
     <div className="space-y-6">
       {/* 문의 정보 */}
@@ -57,12 +19,8 @@ export default function InquiryDetailSection({ inquiry }: Props) {
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">문의 정보</h3>
             <div className="flex gap-2">
-              <Badge variant="outline" className="text-xs font-medium">
-                {getTypeLabel(inquiry.type)}
-              </Badge>
-              <Badge variant={getStatusVariant(inquiry.status)} className="text-xs font-medium">
-                {getStatusLabel(inquiry.status)}
-              </Badge>
+              <StatusBadge value={inquiry.type} map={INQUIRY_TYPE_BADGE} className="font-medium" />
+              <StatusBadge value={inquiry.status} map={INQUIRY_STATUS_BADGE} className="font-medium" />
             </div>
           </div>
         </div>

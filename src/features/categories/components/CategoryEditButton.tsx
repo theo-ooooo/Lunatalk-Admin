@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Pencil } from 'lucide-react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useUpdateCategory } from '../mutations'
@@ -11,6 +8,7 @@ import { categoryQueries } from '../queries'
 import { VISIBILITY } from '@/types/common'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 import type { Category } from '../types'
+import CategoryFormFields from './CategoryFormFields'
 
 interface Props {
   categoryId: number
@@ -65,25 +63,7 @@ function CategoryEditForm({ categoryId, isPending, onSave }: CategoryEditFormPro
 
   return (
     <>
-      <div className="space-y-4 py-2">
-        <div className="space-y-1">
-          <Label htmlFor="edit-name">카테고리명</Label>
-          <Input id="edit-name" value={categoryName} onChange={(e) => setCategoryName(e.target.value)} />
-        </div>
-
-        <div className="space-y-1">
-          <Label htmlFor="edit-visibility">노출 여부</Label>
-          <Select value={visibility} onValueChange={(val) => setVisibility(val as VISIBILITY)}>
-            <SelectTrigger id="edit-visibility">
-              <SelectValue placeholder="노출 여부 선택" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="VISIBLE">노출</SelectItem>
-              <SelectItem value="HIDDEN">비노출</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
+      <CategoryFormFields idPrefix="edit-category" categoryName={categoryName} onCategoryNameChange={setCategoryName} visibility={visibility} onVisibilityChange={setVisibility} />
 
       <DialogFooter>
         <Button onClick={() => onSave({ categoryName, visibility })} disabled={isPending}>

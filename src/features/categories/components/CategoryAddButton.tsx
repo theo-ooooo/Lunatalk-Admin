@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Plus } from 'lucide-react'
 import { useCreateCategory } from '../mutations'
+import CategoryFormFields from './CategoryFormFields'
 import { VISIBILITY } from '@/types/common'
 
 export default function CategoryAddButton() {
@@ -34,25 +32,14 @@ export default function CategoryAddButton() {
           <DialogTitle>카테고리 추가</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4 py-2">
-          <div className="space-y-1">
-            <Label htmlFor="name">카테고리명</Label>
-            <Input id="name" value={categoryName} onChange={(e) => setCategoryName(e.target.value)} placeholder="예: 액세서리" />
-          </div>
-
-          <div className="space-y-1">
-            <Label htmlFor="visibility">노출 여부</Label>
-            <Select value={visibility} onValueChange={(val) => setVisibility(val as VISIBILITY)}>
-              <SelectTrigger id="visibility">
-                <SelectValue placeholder="노출 여부 선택" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="VISIBLE">노출</SelectItem>
-                <SelectItem value="HIDDEN">비노출</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        <CategoryFormFields
+          idPrefix="add-category"
+          categoryName={categoryName}
+          onCategoryNameChange={setCategoryName}
+          visibility={visibility}
+          onVisibilityChange={setVisibility}
+          namePlaceholder="예: 액세서리"
+        />
 
         <DialogFooter>
           <Button onClick={handleOnClick} disabled={isPending}>

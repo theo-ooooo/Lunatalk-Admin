@@ -20,6 +20,9 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pr
     return pages
   }
 
+  // 결과가 없으면 (빈 목록 안내만 보이도록) 페이지 이동을 숨긴다
+  if (totalPages <= 0) return null
+
   return (
     <div className="flex items-center justify-center gap-1 sm:gap-2 mt-4 flex-wrap">
       <Button variant="outline" size="sm" onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 0} className="text-xs sm:text-sm">
