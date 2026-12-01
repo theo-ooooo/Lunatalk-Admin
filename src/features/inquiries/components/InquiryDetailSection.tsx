@@ -144,8 +144,8 @@ export default function InquiryDetailSection({ inquiry }: Props) {
         </div>
       )}
 
-      {/* 답변 작성/수정 폼 */}
-      <InquiryReplyForm inquiryId={inquiry.inquiryId} existingReply={inquiry.reply} />
+      {/* 답변 작성/수정 폼. 답변 등록·수정·삭제 후 갱신된 답변으로 폼을 다시 초기화한다 */}
+      <InquiryReplyForm key={inquiry.reply?.updatedAt ?? 'new'} inquiryId={inquiry.inquiryId} existingReply={inquiry.reply} />
     </div>
   )
 }

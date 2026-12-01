@@ -5,8 +5,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { useQuery } from '@tanstack/react-query'
-import { productQueries } from '@/features/products/queries'
+import { usePrefetchQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
@@ -17,17 +16,19 @@ import { type ExhibitionFormValues, exhibitionSchema } from '../schemas'
 import ExhibitionDateTimeInput from '../components/ExhibitionDateTimeInput'
 import { exhibitionQueries } from '../queries'
 import { useUpdateExhibition } from '../mutations'
-import LoadingState from '@/components/feedback/LoadingState'
 
+// 로딩·404·오류 표시는 라우트 단위 경계(AdminLayout)가, 상품 선택 목록은 선택 영역 자체 경계가 담당한다
 export default function ExhibitionEditPage() {
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
   const navigate = useNavigate()
 
-  const { data: exhibition, isLoading, error } = useQuery(exhibitionQueries.detail(Number(exhibitionId)))
-  const { data: products } = useQuery(productQueries.list({ page: 0, size: 1000 }))
+  // 상품 선택 목록을 기획전 조회와 동시에 요청한다
+  usePrefetchQuery(exhibitionQueries.productOptions())
+  const { data: exhibition } = useSuspenseQuery(exhibitionQueries.detail(Number(exhibitionId)))
 
-  const [visible, setVisible] = useState(true)
-  const [productIds, setProductIds] = useState<number[]>([])
+  // 조회가 끝난 뒤 렌더링되므로 첫 렌더부터 기획전 값으로 초기화한다
+  const [visible, setVisible] = useState(exhibition.visibility === 'VISIBLE')
+  const [productIds, setProductIds] = useState<number[]>(() => exhibition.products.map((p) => p.product.productId))
 
   const {
     register,
@@ -37,34 +38,34 @@ export default function ExhibitionEditPage() {
   } = useForm<ExhibitionFormValues>({
     resolver: zodResolver(exhibitionSchema),
     defaultValues: {
+      title: exhibition.title,
+      description: exhibition.description,
       visibility: visible ? VISIBILITY.VISIBLE : VISIBILITY.HIDDEN,
     },
   })
 
-  const { date: startDate, time: startTime, setDate: setStartDate, setTime: setStartTime } = useDateTimeInput('startAt', setValue)
-  const { date: endDate, time: endTime, setDate: setEndDate, setTime: setEndTime } = useDateTimeInput('endAt', setValue)
+  const { date: startDate, time: startTime, setDate: setStartDate, setTime: setStartTime } = useDateTimeInput('startAt', setValue, new Date(exhibition.startAt))
+  const { date: endDate, time: endTime, setDate: setEndDate, setTime: setEndTime } = useDateTimeInput('endAt', setValue, new Date(exhibition.endAt))
 
   const updateMutation = useUpdateExhibition(Number(exhibitionId))
 
-  // 전시회 데이터로 폼 초기화
+  // 기획전 데이터가 다시 조회되어 바뀌면 폼을 갱신한다
   useEffect(() => {
-    if (exhibition) {
-      setValue('title', exhibition.title)
-      setValue('description', exhibition.description)
-      setValue('visibility', exhibition.visibility === 'VISIBLE' ? VISIBILITY.VISIBLE : VISIBILITY.HIDDEN)
-      setVisible(exhibition.visibility === 'VISIBLE')
+    setValue('title', exhibition.title)
+    setValue('description', exhibition.description)
+    setValue('visibility', exhibition.visibility === 'VISIBLE' ? VISIBILITY.VISIBLE : VISIBILITY.HIDDEN)
+    setVisible(exhibition.visibility === 'VISIBLE')
 
-      const startDate = new Date(exhibition.startAt)
-      const endDate = new Date(exhibition.endAt)
+    const startDate = new Date(exhibition.startAt)
+    const endDate = new Date(exhibition.endAt)
 
-      setStartDate(startDate)
-      setStartTime(startDate.toTimeString().slice(0, 5))
-      setEndDate(endDate)
-      setEndTime(endDate.toTimeString().slice(0, 5))
+    setStartDate(startDate)
+    setStartTime(startDate.toTimeString().slice(0, 5))
+    setEndDate(endDate)
+    setEndTime(endDate.toTimeString().slice(0, 5))
 
-      const ids = exhibition.products.map((p) => p.product.productId)
-      setProductIds(ids)
-    }
+    const ids = exhibition.products.map((p) => p.product.productId)
+    setProductIds(ids)
   }, [exhibition, setValue, setStartDate, setStartTime, setEndDate, setEndTime])
 
   const handleSelectProduct = (id: number) => {
@@ -88,18 +89,6 @@ export default function ExhibitionEditPage() {
   useEffect(() => {
     setValue('productIds', productIds, { shouldValidate: true })
   }, [productIds, setValue])
-
-  if (isLoading) {
-    return <LoadingState message="기획전을 불러오는 중입니다..." />
-  }
-
-  if (error || !exhibition) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-red-500">전시회를 찾을 수 없습니다.</div>
-      </div>
-    )
-  }
 
   return (
     <Card className="max-w-3xl mx-auto mt-10">
@@ -128,14 +117,7 @@ export default function ExhibitionEditPage() {
 
           <ExhibitionDateTimeInput label="종료일시" date={endDate} time={endTime} setDate={setEndDate} setTime={setEndTime} error={errors.endAt?.message} />
 
-          <ExhibitionProductSelector
-            products={products?.content ?? []}
-            selected={productIds}
-            onSelect={handleSelectProduct}
-            onRemove={handleRemoveProduct}
-            onClear={() => setProductIds([])}
-            error={errors.productIds?.message}
-          />
+          <ExhibitionProductSelector selected={productIds} onSelect={handleSelectProduct} onRemove={handleRemoveProduct} onClear={() => setProductIds([])} error={errors.productIds?.message} />
         </CardContent>
 
         <CardFooter className="justify-end gap-2">

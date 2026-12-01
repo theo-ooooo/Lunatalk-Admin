@@ -1,10 +1,11 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
-import type { Product } from '@/features/products/types'
+import AsyncBoundary from '@/components/feedback/AsyncBoundary'
+import { exhibitionQueries } from '../queries'
 
 interface Props {
-  products: Product[]
   selected: number[]
   onSelect: (id: number) => void
   onRemove: (id: number) => void
@@ -12,10 +13,26 @@ interface Props {
   error?: string
 }
 
-export default function ExhibitionProductSelector({ products, selected, onSelect, onRemove, onClear, error }: Props) {
+export default function ExhibitionProductSelector({ error, ...props }: Props) {
   return (
     <div className="space-y-2">
       <Label>상품 선택</Label>
+      {/* 상품 목록을 불러오는 동안에도 폼의 나머지는 바로 보이도록 이 영역만 따로 기다린다 */}
+      <AsyncBoundary loadingMessage="상품 목록을 불러오는 중입니다..." errorMessage="상품 목록을 불러오지 못했습니다." className="py-6">
+        <ExhibitionProductOptions {...props} />
+      </AsyncBoundary>
+      {error && <p className="text-destructive text-sm">{error}</p>}
+    </div>
+  )
+}
+
+function ExhibitionProductOptions({ selected, onSelect, onRemove, onClear }: Omit<Props, 'error'>) {
+  const {
+    data: { content: products },
+  } = useSuspenseQuery(exhibitionQueries.productOptions())
+
+  return (
+    <>
       <div className="flex gap-4 items-center">
         <Select onValueChange={(val) => onSelect(Number(val))}>
           <SelectTrigger className="w-60">
@@ -46,7 +63,6 @@ export default function ExhibitionProductSelector({ products, selected, onSelect
           )
         })}
       </div>
-      {error && <p className="text-destructive text-sm">{error}</p>}
-    </div>
+    </>
   )
 }

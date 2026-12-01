@@ -1,33 +1,16 @@
 import { useParams, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { useQuery } from '@tanstack/react-query'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { inquiryQueries } from '../queries'
 import InquiryDetailSection from '../components/InquiryDetailSection'
 import { ArrowLeft } from 'lucide-react'
-import LoadingState from '@/components/feedback/LoadingState'
 
+// 로딩·404·오류 표시는 라우트 단위 경계(AdminLayout)가 담당한다
 export default function InquiryDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const inquiryId = id ? parseInt(id, 10) : 0
-  const { data: inquiry, isLoading } = useQuery(inquiryQueries.detail(inquiryId))
-
-  if (isLoading) {
-    return <LoadingState message="문의를 불러오는 중입니다..." />
-  }
-
-  if (!inquiry) {
-    return (
-      <div className="space-y-6">
-        <div className="text-center text-muted-foreground py-20">
-          <p className="text-lg font-medium mb-2">문의를 찾을 수 없습니다</p>
-          <Button variant="outline" onClick={() => navigate('/inquiries')}>
-            목록으로 돌아가기
-          </Button>
-        </div>
-      </div>
-    )
-  }
+  const { data: inquiry } = useSuspenseQuery(inquiryQueries.detail(inquiryId))
 
   return (
     <div className="space-y-6">

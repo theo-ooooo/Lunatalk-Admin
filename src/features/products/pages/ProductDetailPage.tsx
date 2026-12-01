@@ -1,39 +1,23 @@
 import { useParams } from 'react-router'
-import { isAxiosError } from 'axios'
 import ProductDetailForm from '../components/ProductDetailForm'
 import ProductImageUploader from '../components/ProductImageUploader'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { usePrefetchQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { productKeys, productQueries } from '../queries'
-import LoadingState from '@/components/feedback/LoadingState'
+import { categoryQueries } from '@/features/categories/queries'
 
+// 로딩·404·오류 표시는 라우트 단위 경계(AdminLayout)가 담당한다
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>()
 
   const productId = Number(id)
 
-  const { data: product, isPending, isError, error, refetch } = useQuery(productQueries.detail(productId))
+  // 폼 안의 카테고리 선택이 상품 조회를 기다리지 않도록 미리 요청한다
+  usePrefetchQuery(categoryQueries.list())
+  const { data: product } = useSuspenseQuery(productQueries.detail(productId))
   const queryClient = useQueryClient()
 
   const productInvalidateQueries = () => {
     queryClient.invalidateQueries({ queryKey: productKeys.detail(productId) })
-  }
-
-  if (isPending) {
-    return <LoadingState message="상품 정보를 불러오는 중입니다..." />
-  }
-
-  if (isError || !product) {
-    const notFound = isAxiosError(error) && error.response?.status === 404
-    return (
-      <div className="p-6 space-y-3 text-sm">
-        <p>{notFound ? '존재하지 않는 상품입니다.' : '상품 정보를 불러오지 못했습니다.'}</p>
-        {!notFound && (
-          <button type="button" className="underline" onClick={() => refetch()}>
-            다시 시도
-          </button>
-        )}
-      </div>
-    )
   }
 
   return (

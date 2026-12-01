@@ -4,8 +4,6 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { useQuery } from '@tanstack/react-query'
-import { productQueries } from '@/features/products/queries'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
@@ -19,7 +17,6 @@ import ExhibitionDateTimeInput from '../components/ExhibitionDateTimeInput'
 export default function ExhibitionCreatePage() {
   const [visible, setVisible] = useState(true)
   const [productIds, setProductIds] = useState<number[]>([])
-  const { data: products } = useQuery(productQueries.list({ page: 0, size: 1000 }))
 
   const {
     register,
@@ -77,14 +74,7 @@ export default function ExhibitionCreatePage() {
 
           <ExhibitionDateTimeInput label="종료일시" date={endDate} time={endTime} setDate={setEndDate} setTime={setEndTime} error={errors.endAt?.message} />
 
-          <ExhibitionProductSelector
-            products={products?.content ?? []}
-            selected={productIds}
-            onSelect={handleSelectProduct}
-            onRemove={handleRemoveProduct}
-            onClear={() => setProductIds([])}
-            error={errors.productIds?.message}
-          />
+          <ExhibitionProductSelector selected={productIds} onSelect={handleSelectProduct} onRemove={handleRemoveProduct} onClear={() => setProductIds([])} error={errors.productIds?.message} />
         </CardContent>
 
         <CardFooter className="justify-end">
