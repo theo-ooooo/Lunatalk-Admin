@@ -69,6 +69,8 @@ export default function ExhibitionTable({ exhibitions }: { exhibitions: Exhibiti
       columns={columns}
       rows={exhibitions}
       rowKey={(exhibition) => exhibition.exhibitionId}
+      getRowHref={(exhibition) => `/exhibitions/${exhibition.exhibitionId}`}
+      getRowLabel={(exhibition) => `${exhibition.title} 상세 보기`}
       empty={<EmptyState icon={Layers} title="등록된 기획전이 없습니다" description="새로운 기획전을 추가해보세요." />}
     />
   )
