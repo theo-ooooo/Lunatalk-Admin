@@ -7,8 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Calendar, Clock, Eye, EyeOff, Edit } from 'lucide-react'
 import dayjs from 'dayjs'
 import { Link } from 'react-router'
-import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
-import { useDeleteExhibition } from '../mutations'
+import ExhibitionDeleteButton from '../components/ExhibitionDeleteButton'
 
 // 로딩·404·오류 표시는 라우트 단위 경계(AdminLayout)가 담당한다
 export default function ExhibitionDetailPage() {
@@ -16,12 +15,6 @@ export default function ExhibitionDetailPage() {
   const navigate = useNavigate()
 
   const { data: exhibition } = useSuspenseQuery(exhibitionQueries.detail(Number(exhibitionId)))
-  const { mutate: deleteMutate } = useDeleteExhibition()
-
-  const handleDelete = (exhibitionId: number) => {
-    deleteMutate(exhibitionId)
-    navigate('/exhibitions')
-  }
 
   return (
     <div className="space-y-6">
@@ -38,7 +31,7 @@ export default function ExhibitionDetailPage() {
               수정
             </Link>
           </Button>
-          <ExhibitionDeleteDialog exhibitionTitle={exhibition.title} onDelete={() => handleDelete(exhibition.exhibitionId)} />
+          <ExhibitionDeleteButton exhibitionId={exhibition.exhibitionId} exhibitionTitle={exhibition.title} onDeleted={() => navigate('/exhibitions')} />
         </div>
       </div>
 

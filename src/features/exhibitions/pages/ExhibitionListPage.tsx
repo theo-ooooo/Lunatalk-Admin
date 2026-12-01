@@ -5,8 +5,7 @@ import { Button } from '@/components/ui/button'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { exhibitionQueries } from '../queries'
 import dayjs from 'dayjs'
-import ExhibitionDeleteDialog from '../components/ExhibitionDeleteDialog'
-import { useDeleteExhibition } from '../mutations'
+import ExhibitionDeleteButton from '../components/ExhibitionDeleteButton'
 import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 
 export default function ExhibitionListPage() {
@@ -33,11 +32,6 @@ export default function ExhibitionListPage() {
 
 function ExhibitionListSection() {
   const { data: exhibitions } = useSuspenseQuery(exhibitionQueries.list())
-  const { mutate: deleteMutate } = useDeleteExhibition()
-
-  const handleDelete = (exhibitionId: number) => {
-    deleteMutate(exhibitionId)
-  }
 
   return exhibitions.length === 0 ? (
     <div className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm p-16">
@@ -99,7 +93,7 @@ function ExhibitionListSection() {
                         </Button>
                       </Link>
                       <div className="w-full sm:w-auto">
-                        <ExhibitionDeleteDialog exhibitionTitle={exhibition.title} onDelete={() => handleDelete(exhibition.exhibitionId)} />
+                        <ExhibitionDeleteButton exhibitionId={exhibition.exhibitionId} exhibitionTitle={exhibition.title} />
                       </div>
                     </div>
                   </TableCell>
