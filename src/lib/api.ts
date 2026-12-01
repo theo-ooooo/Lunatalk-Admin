@@ -37,10 +37,7 @@ instance.interceptors.response.use(
     const refreshToken = localStorage.getItem('refreshToken')
 
     // 401 (토큰 만료) 또는 403 (권한 없음) 에러 처리
-    const shouldRefresh = refreshToken && 
-      (status === 401 || status === 403) && 
-      (status === 401 ? errorName === 'AUTH_TOKEN_EXPIRED' : true) &&
-      !originalRequest._retry
+    const shouldRefresh = refreshToken && (status === 401 || status === 403) && (status === 401 ? errorName === 'AUTH_TOKEN_EXPIRED' : true) && !originalRequest._retry
 
     if (shouldRefresh) {
       if (isRefreshing) {

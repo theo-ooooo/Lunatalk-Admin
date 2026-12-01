@@ -24,7 +24,9 @@ export default function ExhibitionListPage() {
           <p className="text-xs sm:text-sm text-muted-foreground">등록된 기획전을 확인하고 관리할 수 있습니다.</p>
         </div>
         <Link to="/exhibitions/create" className="w-full sm:w-auto">
-          <Button size="lg" className="w-full sm:w-auto">+ 기획전 추가</Button>
+          <Button size="lg" className="w-full sm:w-auto">
+            + 기획전 추가
+          </Button>
         </Link>
       </div>
 
@@ -35,7 +37,12 @@ export default function ExhibitionListPage() {
           <div className="text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
               <svg className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                />
               </svg>
             </div>
             <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">등록된 기획전이 없습니다</p>
@@ -60,16 +67,12 @@ export default function ExhibitionListPage() {
                   {exhibitions.map((exhibition) => (
                     <TableRow key={exhibition.exhibitionId} className="border-b hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                       <TableCell className="text-xs sm:text-sm">
-                        <Link
-                          to={`/exhibitions/${exhibition.exhibitionId}`}
-                          className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
-                        >
+                        <Link to={`/exhibitions/${exhibition.exhibitionId}`} className="font-medium text-blue-600 dark:text-blue-400 hover:underline">
                           {exhibition.title}
                         </Link>
                       </TableCell>
                       <TableCell className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                        {dayjs(exhibition.startAt).format('YYYY-MM-DD HH:mm')} ~{' '}
-                        {exhibition.endAt ? dayjs(exhibition.endAt).format('YYYY-MM-DD HH:mm') : '무기한'}
+                        {dayjs(exhibition.startAt).format('YYYY-MM-DD HH:mm')} ~ {exhibition.endAt ? dayjs(exhibition.endAt).format('YYYY-MM-DD HH:mm') : '무기한'}
                       </TableCell>
                       <TableCell>
                         <Badge variant={exhibition.visibility === 'VISIBLE' ? 'default' : 'outline'} className="text-xs font-normal">

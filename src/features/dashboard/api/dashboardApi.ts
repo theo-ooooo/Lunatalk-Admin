@@ -5,4 +5,3 @@ export async function getDashboard(): Promise<DashboardResponse> {
   const { data } = await instance.get('/admin/dashboard')
   return data.data
 }
-

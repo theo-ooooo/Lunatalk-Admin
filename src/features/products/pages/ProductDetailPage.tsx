@@ -38,31 +38,31 @@ export default function ProductDetailPage() {
   }
 
   return (
-        <div className="bg-white p-6">
-          <div className="mb-4">
-            <h2 className="text-xl font-semibold">상품 정보 수정</h2>
-          </div>
-          <ProductDetailForm product={product} />
-          <ProductImageUploader
-            productId={product.productId}
-            imageType="PRODUCT_THUMBNAIL"
-            label="썸네일 이미지 업로드"
-            initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_THUMBNAIL')}
-            multiple
-            onSuccess={() => {
-              productInvalidateQueries()
-            }}
-          />
-          <ProductImageUploader
-            productId={product.productId}
-            imageType="PRODUCT_CONTENT"
-            label="상세 이미지 업로드"
-            initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_CONTENT')}
-            multiple
-            onSuccess={() => {
-              productInvalidateQueries()
-            }}
-          />
-        </div>
+    <div className="bg-white p-6">
+      <div className="mb-4">
+        <h2 className="text-xl font-semibold">상품 정보 수정</h2>
+      </div>
+      <ProductDetailForm product={product} />
+      <ProductImageUploader
+        productId={product.productId}
+        imageType="PRODUCT_THUMBNAIL"
+        label="썸네일 이미지 업로드"
+        initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_THUMBNAIL')}
+        multiple
+        onSuccess={() => {
+          productInvalidateQueries()
+        }}
+      />
+      <ProductImageUploader
+        productId={product.productId}
+        imageType="PRODUCT_CONTENT"
+        label="상세 이미지 업로드"
+        initialImages={product.images.filter((img) => img.imageType === 'PRODUCT_CONTENT')}
+        multiple
+        onSuccess={() => {
+          productInvalidateQueries()
+        }}
+      />
+    </div>
   )
 }

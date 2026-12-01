@@ -8,4 +8,3 @@ export const useDashboardQuery = () => {
     queryFn: () => getDashboard(),
   })
 }
-

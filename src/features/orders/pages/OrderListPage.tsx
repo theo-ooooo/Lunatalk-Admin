@@ -25,7 +25,7 @@ export default function OrderListPage() {
 
       <OrderFilterForm onSearch={handleSearch} />
 
-        <OrderListContent page={page} filters={filters} setPage={setPage} />
+      <OrderListContent page={page} filters={filters} setPage={setPage} />
     </div>
   )
 }

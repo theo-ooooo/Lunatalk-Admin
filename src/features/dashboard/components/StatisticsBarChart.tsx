@@ -34,4 +34,3 @@ export default function StatisticsBarChart({ dashboard }: StatisticsBarChartProp
     </Card>
   )
 }
-

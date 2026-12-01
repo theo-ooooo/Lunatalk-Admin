@@ -23,11 +23,7 @@ export default function ProductListPage() {
           + 상품 등록
         </Button>
       </div>
-      {isPending ? (
-        <LoadingState message="상품 목록을 불러오는 중입니다..." />
-      ) : (
-        <ProductListTable products={data?.content ?? []} />
-      )}
+      {isPending ? <LoadingState message="상품 목록을 불러오는 중입니다..." /> : <ProductListTable products={data?.content ?? []} />}
       <Pagination currentPage={page} totalPages={data?.totalPages ?? 1} onPageChange={setPage} />
     </div>
   )

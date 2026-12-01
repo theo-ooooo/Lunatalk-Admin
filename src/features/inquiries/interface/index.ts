@@ -60,4 +60,3 @@ export interface InquiryReplyCreateRequest {
 export interface InquiryReplyUpdateRequest {
   content: string
 }
-

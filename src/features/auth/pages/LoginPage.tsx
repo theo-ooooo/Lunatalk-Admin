@@ -102,9 +102,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            © 2024 Lunatalk. All rights reserved.
-          </p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">© 2024 Lunatalk. All rights reserved.</p>
         </div>
       </div>
     </div>

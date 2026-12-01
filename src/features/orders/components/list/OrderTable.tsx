@@ -23,26 +23,16 @@ export default function OrderTable({ orders }: { orders: Order[] }) {
             </TableHeader>
             <TableBody>
               {orders.map((order) => (
-                <TableRow
-                  key={order.orderId}
-                  className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b"
-                  onClick={() => navigate(`/orders/${order.orderNumber}`)}
-                >
-                  <TableCell className="font-mono text-xs sm:text-sm text-blue-600 dark:text-blue-400 font-medium">
-                    {order.orderNumber}
-                  </TableCell>
+                <TableRow key={order.orderId} className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b" onClick={() => navigate(`/orders/${order.orderNumber}`)}>
+                  <TableCell className="font-mono text-xs sm:text-sm text-blue-600 dark:text-blue-400 font-medium">{order.orderNumber}</TableCell>
                   <TableCell className="text-gray-900 dark:text-gray-100 text-xs sm:text-sm">{order.username}</TableCell>
                   <TableCell>
                     <Badge variant="outline" className="text-xs font-normal">
                       {order.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-right font-semibold text-green-700 dark:text-green-400 text-xs sm:text-sm">
-                    {order.totalPrice.toLocaleString()}원
-                  </TableCell>
-                  <TableCell className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                    {format(new Date(order.createdAt), 'yyyy-MM-dd HH:mm')}
-                  </TableCell>
+                  <TableCell className="text-right font-semibold text-green-700 dark:text-green-400 text-xs sm:text-sm">{order.totalPrice.toLocaleString()}원</TableCell>
+                  <TableCell className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{format(new Date(order.createdAt), 'yyyy-MM-dd HH:mm')}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -17,7 +17,7 @@ export default function MemberDetailSection() {
   return (
     <>
       <h1 className="text-3xl font-bold mb-6">회원 상세</h1>
-        <MemberProfileCard member={member} />
+      <MemberProfileCard member={member} />
     </>
   )
 }

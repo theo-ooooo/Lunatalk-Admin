@@ -46,10 +46,7 @@ export default function InquiryFilterForm({ onSearch }: Props) {
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className="bg-white dark:bg-gray-900 rounded-lg border shadow-sm mb-4 sm:mb-6">
       <CollapsibleTrigger asChild>
-        <Button
-          variant="ghost"
-          className="w-full justify-between p-4 sm:p-6 hover:bg-gray-50 dark:hover:bg-gray-800"
-        >
+        <Button variant="ghost" className="w-full justify-between p-4 sm:p-6 hover:bg-gray-50 dark:hover:bg-gray-800">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-gray-600 dark:text-gray-400" />
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">필터 검색</span>

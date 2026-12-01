@@ -24,7 +24,7 @@ export default function InquiryListPage() {
 
       <InquiryFilterForm onSearch={handleSearch} />
 
-        <InquiryListContent page={page} filters={filters} setPage={setPage} />
+      <InquiryListContent page={page} filters={filters} setPage={setPage} />
     </div>
   )
 }

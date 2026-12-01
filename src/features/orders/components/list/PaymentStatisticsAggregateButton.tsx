@@ -46,12 +46,7 @@ export default function PaymentStatisticsAggregateButton() {
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
         <div className="flex items-center gap-2">
           <Calendar className="h-4 w-4 text-muted-foreground hidden sm:block" />
-          <Input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="w-full sm:w-40 text-sm"
-          />
+          <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full sm:w-40 text-sm" />
         </div>
         <Button onClick={handleAggregate} disabled={isPending} variant="outline" className="w-full sm:w-auto text-sm">
           <RefreshCw className={`h-4 w-4 sm:mr-2 ${isPending ? 'animate-spin' : ''}`} />
@@ -69,9 +64,7 @@ export default function PaymentStatisticsAggregateButton() {
               </div>
               <DialogTitle>결제 통계 갱신 완료</DialogTitle>
             </div>
-            <DialogDescription className="pt-2">
-              {formatDate(date)}의 결제 통계가 성공적으로 갱신되었습니다.
-            </DialogDescription>
+            <DialogDescription className="pt-2">{formatDate(date)}의 결제 통계가 성공적으로 갱신되었습니다.</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button onClick={() => setIsSuccessModalOpen(false)}>확인</Button>
@@ -81,4 +74,3 @@ export default function PaymentStatisticsAggregateButton() {
     </>
   )
 }
-

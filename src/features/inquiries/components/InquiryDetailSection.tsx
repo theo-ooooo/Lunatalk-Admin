@@ -83,10 +83,7 @@ export default function InquiryDetailSection({ inquiry }: Props) {
               <div className="flex items-center gap-3">
                 <span className="text-sm text-gray-700 dark:text-gray-300">{inquiry.referenceName}</span>
                 {inquiry.referenceId && (
-                  <Link
-                    to={`/products/${inquiry.referenceId}`}
-                    className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium hover:underline"
-                  >
+                  <Link to={`/products/${inquiry.referenceId}`} className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium hover:underline">
                     상품 상세보기 →
                   </Link>
                 )}
@@ -96,10 +93,7 @@ export default function InquiryDetailSection({ inquiry }: Props) {
           <div className="grid grid-cols-2 gap-6 border-t pt-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wide">작성자</label>
-              <Link
-                to={`/members/${inquiry.member.memberId}`}
-                className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium hover:underline"
-              >
+              <Link to={`/members/${inquiry.member.memberId}`} className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium hover:underline">
                 {inquiry.member.nickname || inquiry.member.username}
               </Link>
             </div>
