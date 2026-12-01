@@ -1,20 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoryQueries } from '../queries'
 import CategoryTable from '../components/CategoryTable'
 import CategoryAddButton from '../components/CategoryAddButton'
-import LoadingState from '@/components/feedback/LoadingState'
+import AsyncBoundary from '@/components/feedback/AsyncBoundary'
 
 export default function CategoryListPage() {
-  const { data: categories, isLoading, error } = useQuery(categoryQueries.list())
-
-  if (isLoading) {
-    return <LoadingState message="카테고리를 불러오는 중입니다..." />
-  }
-
-  if (error) {
-    return <p className="text-center text-destructive py-20">카테고리 불러오기 실패</p>
-  }
-
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -26,7 +16,15 @@ export default function CategoryListPage() {
           <CategoryAddButton />
         </div>
       </div>
-      {categories && <CategoryTable categories={categories} />}
+      <AsyncBoundary loadingMessage="카테고리를 불러오는 중입니다...">
+        <CategoryListSection />
+      </AsyncBoundary>
     </div>
   )
+}
+
+function CategoryListSection() {
+  const { data: categories } = useSuspenseQuery(categoryQueries.list())
+
+  return <CategoryTable categories={categories} />
 }
