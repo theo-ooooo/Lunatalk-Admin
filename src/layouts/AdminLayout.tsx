@@ -63,7 +63,7 @@ export default function AdminLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onMenuClick={() => setMobileOpen(true)} onOpenCommand={() => setCommandOpen(true)} />
         <main className="flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-          <div className="mx-auto w-full max-w-screen-2xl">
+          <div className="mx-auto w-full max-w-[96rem]">
             {/* 라우트 단위 Suspense·ErrorBoundary. 경로가 바뀌면 새 경계로 마운트해 이동 즉시 로딩 표시를 보여주고 에러 상태도 초기화한다 */}
             <AsyncBoundary key={location.pathname} loadingMessage={handle?.loadingMessage} notFoundMessage={handle?.notFoundMessage}>
               <Outlet />
