@@ -4,12 +4,13 @@ import { useParams } from 'react-router'
 import { useMemberDetail } from '../../hooks/useMemberDetail'
 import FullPageLoader from '@/components/feedback/FullPageLoader'
 import MemberProfileCard from './MemberProfileCard'
+import LoadingState from '@/components/feedback/LoadingState'
 
 export default function MemberDetailSection() {
   const { id } = useParams()
   const { data: member, error, isPending } = useMemberDetail(Number(id))
 
-  if (isPending) return <p className="text-center text-sm py-12">회원 정보를 불러오는 중...</p>
+  if (isPending) return <LoadingState message="회원 정보를 불러오는 중입니다..." />
 
   if (error) return <p className="text-destructive py-12 text-center">불러오기 실패</p>
 
